@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Terms of Use',
   description: 'Terms governing use of DevsAgentic articles and developer tools.',
+  alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {

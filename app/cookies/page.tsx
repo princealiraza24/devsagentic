@@ -4,6 +4,7 @@ import {siteConfig} from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description: 'Information about cookies and similar technologies used by DevsAgentic.',
+  alternates: { canonical: '/cookies' },
 };
 
 export default function CookiesPage() {

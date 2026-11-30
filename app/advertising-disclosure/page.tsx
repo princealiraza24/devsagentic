@@ -4,6 +4,7 @@ import {siteConfig} from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Advertising Disclosure',
   description: 'How advertising and commercial relationships may appear on DevsAgentic.',
+  alternates: { canonical: '/advertising-disclosure' },
 };
 
 export default function AdvertisingDisclosurePage() {

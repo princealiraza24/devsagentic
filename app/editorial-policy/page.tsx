@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Editorial Policy',
   description: 'How DevsAgentic researches, writes, reviews, and updates its content.',
+  alternates: { canonical: '/editorial-policy' },
 };
 
 export default function EditorialPolicyPage() {
