@@ -1,6 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Braces, Calculator } from 'lucide-react';
+import {
+  Braces,
+  Calculator,
+  CircleDollarSign,
+  FileJson2,
+  KeyRound,
+  Layers,
+  Scissors,
+  ShieldCheck,
+} from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Developer Tools',
@@ -16,10 +25,46 @@ const tools = [
     icon: Calculator,
   },
   {
+    href: '/tools/llm-cost-calculator',
+    title: 'LLM API Cost Calculator',
+    description: 'Compare monthly token costs with your current input and output prices.',
+    icon: CircleDollarSign,
+  },
+  {
+    href: '/tools/context-window-planner',
+    title: 'Context Window Planner',
+    description: 'Allocate a model context budget across instructions, retrieval, history, and output.',
+    icon: Layers,
+  },
+  {
+    href: '/tools/rag-chunk-visualizer',
+    title: 'RAG Chunk Visualizer',
+    description: 'Preview character-based chunks and overlap using your own sample text.',
+    icon: Scissors,
+  },
+  {
     href: '/tools/json-formatter',
     title: 'JSON Formatter',
     description: 'Format, validate, and inspect JSON directly in your browser.',
     icon: Braces,
+  },
+  {
+    href: '/tools/json-schema-generator',
+    title: 'JSON Schema Generator',
+    description: 'Infer a starting JSON Schema from a sample JSON value.',
+    icon: FileJson2,
+  },
+  {
+    href: '/tools/tool-schema-validator',
+    title: 'AI Tool Schema Validator',
+    description: 'Review common structural issues in MCP and function-calling definitions.',
+    icon: ShieldCheck,
+  },
+  {
+    href: '/tools/jwt-decoder',
+    title: 'JWT Decoder',
+    description: 'Inspect a signed token’s header and claims without verifying its signature.',
+    icon: KeyRound,
   },
 ];
 

@@ -195,6 +195,14 @@ export default function RagVsLongContextArticle() {
           latency and cost it adds. That experiment is more actionable than choosing a pattern
           because it is currently fashionable.
         </p>
+        <p>
+          To sketch a token allocation, try the{' '}
+          <a href="/tools/context-window-planner">Context Window Planner</a>. To estimate text
+          boundary effects before building an index, try the{' '}
+          <a href="/tools/rag-chunk-visualizer">RAG Chunk Visualizer</a>. Compare a measured
+          workload with editable prices in the{' '}
+          <a href="/tools/llm-cost-calculator">LLM API Cost Calculator</a>.
+        </p>
 
         <h2>References</h2>
         <ul>

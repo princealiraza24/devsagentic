@@ -1,6 +1,27 @@
 import Link from 'next/link';
-import { ArrowRight, Braces, Calculator, Code2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Braces,
+  Calculator,
+  CircleDollarSign,
+  FileJson2,
+  KeyRound,
+  Layers,
+  Scissors,
+  ShieldCheck,
+} from 'lucide-react';
 import { articles } from '@/lib/articles';
+
+const featuredTools = [
+  { href: '/tools/token-estimator', title: 'LLM Token Estimator', description: 'Estimate prompt size locally before testing an AI workflow.', icon: Calculator },
+  { href: '/tools/json-formatter', title: 'JSON Formatter', description: 'Validate and format JSON without uploading it to a server.', icon: Braces },
+  { href: '/tools/llm-cost-calculator', title: 'LLM API Cost Calculator', description: 'Compare monthly token costs with current model prices.', icon: CircleDollarSign },
+  { href: '/tools/context-window-planner', title: 'Context Window Planner', description: 'Allocate tokens across context and output budgets.', icon: Layers },
+  { href: '/tools/rag-chunk-visualizer', title: 'RAG Chunk Visualizer', description: 'Preview text chunks and overlap before indexing.', icon: Scissors },
+  { href: '/tools/json-schema-generator', title: 'JSON Schema Generator', description: 'Generate a schema starting point from sample JSON.', icon: FileJson2 },
+  { href: '/tools/tool-schema-validator', title: 'AI Tool Schema Validator', description: 'Review common MCP and function-schema issues.', icon: ShieldCheck },
+  { href: '/tools/jwt-decoder', title: 'JWT Decoder', description: 'Decode token claims locally; signature verification is not performed.', icon: KeyRound },
+];
 
 export const metadata = {
   title: 'DevsAgentic | AI Engineering and Web Development',
@@ -60,21 +81,16 @@ export default function HomePage() {
           <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-600">Browser utilities</p>
           <h2 className="text-3xl font-bold text-slate-900">Tools for your daily workflow</h2>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link href="/tools/token-estimator" className="flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-            <Calculator className="h-8 w-8 shrink-0 text-blue-600" />
-            <div>
-              <h3 className="text-xl font-bold text-slate-900">LLM Token Estimator</h3>
-              <p className="mt-2 text-slate-600">Estimate prompt size locally before testing an AI workflow.</p>
-            </div>
-          </Link>
-          <Link href="/tools/json-formatter" className="flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-            <Braces className="h-8 w-8 shrink-0 text-blue-600" />
-            <div>
-              <h3 className="text-xl font-bold text-slate-900">JSON Formatter</h3>
-              <p className="mt-2 text-slate-600">Validate and format JSON without uploading it to a server.</p>
-            </div>
-          </Link>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {featuredTools.map(({ href, title, description, icon: Icon }) => (
+            <Link key={href} href={href} className="flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+              <Icon className="h-8 w-8 shrink-0 text-blue-600" />
+              <div>
+                <h3 className="text-xl font-bold text-slate-900">{title}</h3>
+                <p className="mt-2 text-slate-600">{description}</p>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

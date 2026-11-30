@@ -179,6 +179,12 @@ export default function McpSecurityArticle() {
           responsibilities of API security. Review each server as an independently privileged
           component and keep the user, host, and server authorization checks explicit.
         </p>
+        <p>
+          For a quick first pass over a tool definition, use the{' '}
+          <a href="/tools/tool-schema-validator">AI Tool Schema Validator</a>. It checks basic
+          structure and descriptions, but it cannot replace the authorization and implementation
+          review described above.
+        </p>
 
         <h2>References</h2>
         <ul>

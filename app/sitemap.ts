@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tools/token-estimator',
     '/tools',
     '/tools/json-formatter',
+    '/tools/llm-cost-calculator',
+    '/tools/json-schema-generator',
+    '/tools/tool-schema-validator',
+    '/tools/jwt-decoder',
+    '/tools/context-window-planner',
+    '/tools/rag-chunk-visualizer',
     '/author/ali-raza',
   ];
 
