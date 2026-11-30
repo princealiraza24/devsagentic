@@ -47,7 +47,7 @@ export default function HomePage() {
               Read Articles
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/tools/token-estimator" className="inline-flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-6 py-3 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+            <Link href="/tools" className="inline-flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-6 py-3 rounded-lg font-medium hover:bg-slate-50 transition-colors">
               Try Tools
             </Link>
           </div>
