@@ -13,8 +13,8 @@ export default function CookiesPage() {
       <div className="prose prose-slate max-w-none">
         <p><strong>Effective Date:</strong> November 3, 2026</p>
         <p>
-          DevsAgentic may use cookies and similar technologies to keep the site working, measure
-          usage, and support advertising. This policy explains the categories we may use.
+          This policy describes how cookies and similar technologies may be used on DevsAgentic.
+          The technologies in use can change when site features or third-party services change.
         </p>
         <h2>Essential technologies</h2>
         <p>
@@ -22,17 +22,26 @@ export default function CookiesPage() {
           cannot be disabled through the site because the website may not work correctly without
           them.
         </p>
-        <h2>Analytics and advertising</h2>
+        <h2>Analytics and advertising technologies</h2>
         <p>
-          If enabled, analytics and advertising providers may use cookies or similar technologies
-          to understand visits, measure campaigns, and show ads. Where required by law, these
-          technologies will only be enabled after your consent.
+          If analytics or advertising services are added, their providers may use cookies or
+          similar technologies to measure visits, prevent abuse, or deliver and measure ads.
+          Where applicable law requires consent, those technologies should not be enabled before
+          the required consent is obtained.
         </p>
         <h2>Your choices</h2>
         <p>
-          You can control cookies through your browser settings and any consent controls provided
-          on the site. Blocking some cookies may affect functionality. We will update this policy
-          when the services used by the site change.
+          This site does not currently provide a dedicated cookie preference center. You can
+          manage or block cookies through your browser settings; blocking essential cookies may
+          affect site functionality. If we add analytics or advertising that requires an
+          on-site consent choice, we will provide an appropriate consent mechanism before
+          enabling those technologies for visitors who must be asked.
+        </p>
+        <h2>Tools and text you enter</h2>
+        <p>
+          The JSON Formatter and LLM Token Estimator process the text you enter in your browser
+          and do not send it to a DevsAgentic application API. See each tool page for its specific
+          limitations.
         </p>
         <h2>Questions</h2>
         <p>

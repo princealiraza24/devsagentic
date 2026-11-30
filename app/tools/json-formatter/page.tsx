@@ -89,6 +89,75 @@ export default function JsonFormatterPage() {
         Privacy note: formatting happens locally in your browser. This tool does not upload or store
         the JSON you enter.
       </p>
+      <article className="prose prose-slate mt-12 max-w-none">
+        <h2>How to format JSON</h2>
+        <p>
+          Paste a JSON value into the input and select <strong>Format JSON</strong>. The formatter
+          parses the text and displays it with consistent two-space indentation. If the text
+          cannot be parsed, the tool shows a syntax error instead of producing output. For
+          ordinary values, formatting makes the structure easier to read; however, parsing and
+          re-serializing can normalize some values, so verify unusual large numbers or duplicate
+          object keys before relying on the output.
+        </p>
+        <pre><code>{`{"service":"search","enabled":true,"retries":[1,2,3]}`}</code></pre>
+        <p>Formatted output:</p>
+        <pre><code>{`{
+  "service": "search",
+  "enabled": true,
+  "retries": [
+    1,
+    2,
+    3
+  ]
+}`}</code></pre>
+
+        <h2>What this validator checks</h2>
+        <p>
+          This tool checks whether your input follows JSON syntax by using the browser&apos;s
+          <code> JSON.parse()</code> implementation. It does not check whether the value matches
+          an API contract, JSON Schema, database model, or application-specific rules. For
+          example, <code>{'{"count":"three"}'}</code> is valid JSON even if an API expects
+          <code> count</code> to be a number.
+        </p>
+
+        <h2>Common JSON syntax mistakes</h2>
+        <ul>
+          <li>
+            <strong>Single quotes:</strong> JSON strings and property names require double quotes,
+            so use <code>{'{"name":"Ada"}'}</code>, not <code>{"{'name':'Ada'}"}</code>.
+          </li>
+          <li>
+            <strong>Trailing commas:</strong> the final item in an object or array cannot have a
+            comma after it.
+          </li>
+          <li>
+            <strong>Unquoted property names:</strong> write <code>{'{"active":true}'}</code>, not
+            <code>{'{active:true}'}</code>.
+          </li>
+          <li>
+            <strong>Comments:</strong> JSON does not support <code>{'//'}</code> or
+            <code>{'/* ... */'}</code> comments.
+          </li>
+          <li>
+            <strong>Unsupported JavaScript values:</strong> values such as <code>undefined</code>,
+            functions, and <code>NaN</code> are not valid JSON values.
+          </li>
+        </ul>
+
+        <h2>Privacy and practical limits</h2>
+        <p>
+          Formatting and parsing happen in this page&apos;s browser code; the JSON input is not
+          submitted to a DevsAgentic API. Avoid pasting secrets into any online tool unless you
+          have reviewed how that service handles data. Very large documents may use significant
+          memory in your browser, so for sensitive or unusually large files, use a trusted local
+          editor.
+        </p>
+        <p>
+          After formatting, use <strong>Copy output</strong> to copy the result or
+          <strong> Reset</strong> to clear the input and output. For the exact JSON syntax rules,
+          see <a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener noreferrer">RFC 8259</a>.
+        </p>
+      </article>
     </div>
   );
 }
