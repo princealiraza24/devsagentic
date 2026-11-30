@@ -37,7 +37,7 @@ export default function BlogFilters({ articles, categories }: { articles: Articl
               <span className="rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-600">{article.category}</span>
               <span aria-hidden="true">•</span>
               <time dateTime={article.publishedAt}>
-                {new Date(article.publishedAt).toLocaleDateString('en-US', {
+                {new Date(`${article.publishedAt}T12:00:00`).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',
