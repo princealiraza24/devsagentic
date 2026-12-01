@@ -4,7 +4,7 @@ import BlogFilters from '@/components/BlogFilters';
 
 export const metadata: Metadata = {
   title: 'Engineering Blog',
-  description: 'Technical articles on Frontend Architecture, Agentic Workflows, and Backend Integration.',
+  description: 'Practical guides to AI agents, LLM engineering, MCP, RAG, developer tools, and modern web architecture.',
   alternates: {
     canonical: '/blog',
   },

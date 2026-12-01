@@ -10,6 +10,9 @@ export default function BlogFilters({ articles, categories }: { articles: Articl
     selectedCategory === 'All'
       ? articles
       : articles.filter((article) => article.category === selectedCategory);
+  const sortedArticles = [...visibleArticles].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
 
   return (
     <>
@@ -31,7 +34,7 @@ export default function BlogFilters({ articles, categories }: { articles: Articl
         ))}
       </div>
       <div className="grid gap-8">
-        {visibleArticles.map((article) => (
+        {sortedArticles.map((article) => (
           <article key={article.slug} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md md:p-8">
             <div className="mb-3 flex items-center space-x-3 text-sm text-slate-500">
               <span className="rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-600">{article.category}</span>
