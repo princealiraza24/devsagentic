@@ -32,7 +32,7 @@ export default function AdvertisingDisclosurePage() {
         <h2>Questions</h2>
         <p>
           Questions about advertising or commercial relationships can be sent to
-          {siteConfig.privacyEmail}.
+          {' '}{siteConfig.privacyEmail}.
         </p>
       </div>
     </div>

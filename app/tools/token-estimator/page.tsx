@@ -92,6 +92,18 @@ export default function TokenEstimator() {
       </div>
 
       <article className="prose prose-slate max-w-none">
+        <h2>How to use the estimator</h2>
+        <ol>
+          <li>Paste the prompt or text you want to inspect into the input box.</li>
+          <li>Review the character, word, line, and approximate token counts.</li>
+          <li>Copy the estimate if you need a quick planning value, or reset to start over.</li>
+        </ol>
+        <p>
+          For example, the sentence <code>Summarize this support ticket in three bullet points.</code>{' '}
+          has 53 characters including spaces and punctuation. This tool estimates 14 tokens by
+          dividing the character count by four and rounding up. The estimate is useful for rough
+          prompt planning, not for billing or enforcing a model&apos;s context limit.
+        </p>
         <h2>How do token limits work?</h2>
         <p>
           Language models read text in chunks called <strong>tokens</strong>. A token can be a word, a part of a word, or even a single character. 
@@ -107,6 +119,17 @@ export default function TokenEstimator() {
         </ul>
         <p>
           <em>Note: This tool provides a rough estimate. Actual token counts vary significantly depending on the exact tokenizer used by a specific model (e.g., OpenAI&apos;s tiktoken, Gemini&apos;s tokenizer) and the language of the text. Code and non-English languages often require more tokens per word.</em>
+        </p>
+        <h3>Limitations and when to use a tokenizer</h3>
+        <p>
+          This estimator does not implement a provider&apos;s tokenizer, count hidden message
+          formatting, or predict output tokens. Images, audio, tool definitions, and other
+          multimodal inputs may use additional model-specific token accounting. Before setting a
+          hard context or cost limit, use the tokenizer or usage reporting for your selected
+          provider and model. For OpenAI models, compare estimates with the{' '}
+          <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener noreferrer">
+            OpenAI tokenizer
+          </a>.
         </p>
       </article>
     </div>

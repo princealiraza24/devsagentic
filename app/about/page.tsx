@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {siteConfig} from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -23,9 +24,9 @@ export default function AboutPage() {
         
         <h2>What We Cover</h2>
         <ul>
-          <li><strong>Agentic Workflows:</strong> Architectural patterns for building autonomous AI agents that can reason, plan, and execute complex tasks.</li>
+          <li><strong>AI Agents and AI Engineering:</strong> Architecture, retrieval, model evaluation, and practical agent workflows.</li>
+          <li><strong>Developer Technologies:</strong> MCP, APIs, structured outputs, and software integration patterns.</li>
           <li><strong>Modern Web Development:</strong> Deep technical guides on Next.js, React, TypeScript, and serverless architectures.</li>
-          <li><strong>Practical Tooling:</strong> Building internal tools and automations to supercharge developer productivity.</li>
         </ul>
 
         <h2>Who We Are</h2>
@@ -36,13 +37,23 @@ export default function AboutPage() {
         </p>
         <p>
           We aim to publish accurate, useful material for developers. Articles are reviewed for
-          technical clarity, updated when important dependencies or practices change, and linked
-          to primary documentation where appropriate.
+          technical clarity, explain important trade-offs and limitations, and link to primary
+          documentation where appropriate. For code examples, we explain important assumptions
+          and distinguish illustrative snippets from code verified against a named environment.
+          We update articles when relevant technical details change.
+        </p>
+        <h2>Tools and tutorials</h2>
+        <p>
+          Tutorials explain the concepts and decisions behind an implementation; our{' '}
+          <Link href="/tools">developer tools</Link> let readers try common tasks such as
+          formatting JSON, estimating token use, planning a context budget, and inspecting a JWT.
+          Start with the <Link href="/blog">engineering blog</Link> for guides, or browse the tools
+          for quick, practical checks.
         </p>
         <h2>Contact and ownership</h2>
         <p>
           For corrections, collaboration requests, or questions about this site, use our{' '}
-          <a href="/contact">Contact page</a>. For privacy questions, email {siteConfig.privacyEmail}.
+          <Link href="/contact">Contact page</Link>. For privacy questions, email {siteConfig.privacyEmail}.
         </p>
       </div>
     </div>
