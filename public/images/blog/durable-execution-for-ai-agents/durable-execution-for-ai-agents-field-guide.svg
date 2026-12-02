@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Durable AI agent workflow</title>
+  <desc id="description">A persisted workflow records model activity, waits for an approval signal, then invokes an idempotent external write.</desc>
+  <rect width="1200" height="675" rx="28" fill="#0b1220"/>
+  <text x="64" y="86" fill="#f8fafc" font-family="Arial, sans-serif" font-size="32" font-weight="700">Resume progress without replaying side effects</text>
+  <text x="64" y="126" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">The workflow history survives the worker; external writes still need idempotency.</text>
+  <rect x="64" y="195" width="1072" height="362" rx="20" fill="#111c2e" stroke="#334155" stroke-width="2"/>
+  <path d="M126 294h914" fill="none" stroke="#475569" stroke-width="4"/>
+  <g font-family="Arial, sans-serif">
+    <circle cx="170" cy="294" r="44" fill="#172554" stroke="#38bdf8" stroke-width="3"/>
+    <text x="170" y="301" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">1</text>
+    <text x="170" y="370" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">Persist task</text>
+    <text x="170" y="402" text-anchor="middle" fill="#94a3b8" font-size="16">workflow history</text>
+    <circle cx="430" cy="294" r="44" fill="#172554" stroke="#38bdf8" stroke-width="3"/>
+    <text x="430" y="301" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">2</text>
+    <text x="430" y="370" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">Run activity</text>
+    <text x="430" y="402" text-anchor="middle" fill="#94a3b8" font-size="16">model / tool call</text>
+    <circle cx="690" cy="294" r="44" fill="#3b1d5a" stroke="#c084fc" stroke-width="3"/>
+    <text x="690" y="301" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">3</text>
+    <text x="690" y="370" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">Wait safely</text>
+    <text x="690" y="402" text-anchor="middle" fill="#e9d5ff" font-size="16">signal / timeout</text>
+    <circle cx="950" cy="294" r="44" fill="#14532d" stroke="#4ade80" stroke-width="3"/>
+    <text x="950" y="301" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">4</text>
+    <text x="950" y="370" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">Commit once</text>
+    <text x="950" y="402" text-anchor="middle" fill="#dcfce7" font-size="16">stable idempotency key</text>
+  </g>
+  <rect x="100" y="466" width="1000" height="54" rx="14" fill="#172033"/>
+  <text x="600" y="501" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="18">Worker restart → replay recorded decisions → continue from the last completed step</text>
+</svg>

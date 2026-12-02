@@ -13,6 +13,71 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'model-routing-for-production-llm-apps',
+    title: 'Model Routing for Production LLM Apps: Cost, Latency, and Quality',
+    description:
+      'Build a measurable model-routing policy for LLM applications, with explicit escalation rules, budget limits, and safeguards against silent quality regressions.',
+    category: 'AI Engineering',
+    tags: ['LLMs', 'Model Routing', 'AI Engineering', 'Cost Optimization'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-02',
+    updatedAt: '2026-12-02',
+    readingTime: '11 min read',
+    path: '/blog/model-routing-for-production-llm-apps',
+  },
+  {
+    slug: 'durable-execution-for-ai-agents',
+    title: 'Durable Execution for AI Agents: Resume Work Without Repeating Side Effects',
+    description:
+      'Design long-running agent workflows that survive worker restarts, human approval waits, and transient service failures without duplicating external actions.',
+    category: 'Agentic Workflows',
+    tags: ['AI Agents', 'Durable Workflows', 'Reliability', 'Orchestration'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    readingTime: '11 min read',
+    path: '/blog/durable-execution-for-ai-agents',
+  },
+  {
+    slug: 'opentelemetry-for-ai-agent-observability',
+    title: 'OpenTelemetry for AI Agents: Trace Decisions Without Logging Secrets',
+    description:
+      'Instrument model calls, tools, retries, and policy decisions as one trace while controlling sensitive payloads, high-cardinality attributes, and telemetry cost.',
+    category: 'Agentic Workflows',
+    tags: ['AI Agents', 'OpenTelemetry', 'Observability', 'Privacy'],
+    author: 'Ali Raza',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    readingTime: '11 min read',
+    path: '/blog/opentelemetry-for-ai-agent-observability',
+  },
+  {
+    slug: 'local-llm-inference-vs-hosted-apis',
+    title: 'Local LLM Inference vs. Hosted APIs: A Production Decision Guide',
+    description:
+      'Compare self-hosted inference and provider APIs using workload shape, utilization, privacy, operational ownership, and an auditable cost model.',
+    category: 'AI Engineering',
+    tags: ['LLMs', 'Local AI', 'Inference', 'System Design'],
+    author: 'Ali Raza',
+    publishedAt: '2026-11-29',
+    updatedAt: '2026-11-29',
+    readingTime: '11 min read',
+    path: '/blog/local-llm-inference-vs-hosted-apis',
+  },
+  {
+    slug: 'harness-engineering-for-ai-coding-agents',
+    title: 'Harness Engineering for AI Coding Agents: Context, Controls, and Verification',
+    description:
+      'Build the repository context, narrow permissions, and deterministic feedback loop that let coding agents make reviewable changes instead of relying on prompt wording alone.',
+    category: 'Developer Workflows',
+    tags: ['AI Agents', 'Coding Agents', 'Harness Engineering', 'Developer Workflows'],
+    author: 'Ali Raza',
+    publishedAt: '2026-11-28',
+    updatedAt: '2026-11-28',
+    readingTime: '12 min read',
+    path: '/blog/harness-engineering-for-ai-coding-agents',
+  },
+  {
     slug: 'structured-outputs-for-llm-apis',
     title: 'Structured Outputs for LLM APIs: Reliable JSON by Design',
     description:

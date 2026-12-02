@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import ProductionArticleBody, { productionArticleSlugs } from '@/components/ProductionArticleBody';
 
 type ArticleSection = {
   heading: string;
@@ -851,11 +852,11 @@ return synthesizeFromEvidence(question, evidence);`,
   },
 };
 
-export const newArticleSlugs = Object.keys(articleContent);
+export const newArticleSlugs = [...Object.keys(articleContent), ...productionArticleSlugs];
 
 export default function NewArticleBody({ slug }: { slug: string }): ReactNode {
   const content = articleContent[slug];
-  if (!content) return null;
+  if (!content) return <ProductionArticleBody slug={slug} />;
 
   return (
     <div className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-a:text-blue-600 prose-pre:bg-slate-900 prose-pre:text-slate-50">

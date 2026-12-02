@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">AI coding agent harness</title>
+  <desc id="description">Repository context and task constraints flow through an isolated agent workspace, deterministic checks, and human review.</desc>
+  <rect width="1200" height="675" rx="28" fill="#0b1220"/>
+  <text x="64" y="86" fill="#f8fafc" font-family="Arial, sans-serif" font-size="32" font-weight="700">A coding-agent harness is a control system</text>
+  <text x="64" y="126" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">Constrain the inputs, isolate the work, and verify the patch before it advances.</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="64" y="210" width="232" height="188" rx="18" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <text x="88" y="258" fill="#7dd3fc" font-size="17" font-weight="700">01 · CONTEXT</text>
+    <text x="88" y="302" fill="#f8fafc" font-size="23" font-weight="700">Task contract</text>
+    <text x="88" y="340" fill="#cbd5e1" font-size="17">Relevant files</text>
+    <text x="88" y="368" fill="#cbd5e1" font-size="17">Constraints + checks</text>
+    <rect x="340" y="210" width="232" height="188" rx="18" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <text x="364" y="258" fill="#7dd3fc" font-size="17" font-weight="700">02 · EXECUTION</text>
+    <text x="364" y="302" fill="#f8fafc" font-size="23" font-weight="700">Agent tools</text>
+    <text x="364" y="340" fill="#cbd5e1" font-size="17">Least privilege</text>
+    <text x="364" y="368" fill="#cbd5e1" font-size="17">Task deadline</text>
+    <rect x="616" y="210" width="232" height="188" rx="18" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <text x="640" y="258" fill="#7dd3fc" font-size="17" font-weight="700">03 · ISOLATION</text>
+    <text x="640" y="302" fill="#f8fafc" font-size="23" font-weight="700">Worktree</text>
+    <text x="640" y="340" fill="#cbd5e1" font-size="17">Scoped file access</text>
+    <text x="640" y="368" fill="#cbd5e1" font-size="17">No production secrets</text>
+    <rect x="892" y="210" width="244" height="188" rx="18" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+    <text x="916" y="258" fill="#86efac" font-size="17" font-weight="700">04 · EVIDENCE</text>
+    <text x="916" y="302" fill="#f8fafc" font-size="23" font-weight="700">Checks + review</text>
+    <text x="916" y="340" fill="#dcfce7" font-size="17">Real exit codes</text>
+    <text x="916" y="368" fill="#dcfce7" font-size="17">Human merge decision</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="4" fill="none">
+    <path d="M296 304h38"/><path d="m323 294 12 10-12 10"/>
+    <path d="M572 304h38"/><path d="m599 294 12 10-12 10"/>
+    <path d="M848 304h38"/><path d="m875 294 12 10-12 10"/>
+  </g>
+  <rect x="64" y="468" width="1072" height="112" rx="16" fill="#111c2e"/>
+  <text x="92" y="514" fill="#f8fafc" font-family="Arial, sans-serif" font-size="21" font-weight="700">The model proposes a patch. The harness decides what is allowed and what counts as done.</text>
+  <text x="92" y="550" fill="#94a3b8" font-family="Arial, sans-serif" font-size="17">Keep policy, retrieved source code, and user intent separately labeled.</text>
+</svg>

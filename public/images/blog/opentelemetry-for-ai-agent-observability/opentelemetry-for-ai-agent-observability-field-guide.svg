@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Privacy-aware OpenTelemetry trace for an AI agent</title>
+  <desc id="description">Nested workflow, model, tool, and policy spans export timing and bounded attributes while prompt content stays out of telemetry.</desc>
+  <rect width="1200" height="675" rx="28" fill="#0b1220"/>
+  <text x="64" y="86" fill="#f8fafc" font-family="Arial, sans-serif" font-size="32" font-weight="700">Trace the path, not the private conversation</text>
+  <text x="64" y="126" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">Correlate model, tool, and policy work with structured spans and minimal attributes.</text>
+  <rect x="64" y="190" width="1072" height="352" rx="20" fill="#111c2e" stroke="#334155" stroke-width="2"/>
+  <text x="92" y="234" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="17" font-weight="700">TRACE · agent.run</text>
+  <rect x="112" y="264" width="956" height="92" rx="14" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="140" y="300" fill="#f8fafc" font-family="Arial, sans-serif" font-size="20" font-weight="700">Model span</text>
+  <text x="140" y="332" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="16">model · duration · token counts · outcome</text>
+  <rect x="112" y="378" width="588" height="92" rx="14" fill="#3b1d5a" stroke="#c084fc" stroke-width="2"/>
+  <text x="140" y="414" fill="#f8fafc" font-family="Arial, sans-serif" font-size="20" font-weight="700">Tool span</text>
+  <text x="140" y="446" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="16">registered name · latency · error class</text>
+  <rect x="724" y="378" width="344" height="92" rx="14" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text x="752" y="414" fill="#f8fafc" font-family="Arial, sans-serif" font-size="20" font-weight="700">Policy span</text>
+  <text x="752" y="446" fill="#dcfce7" font-family="Arial, sans-serif" font-size="16">allow / deny · rule version</text>
+  <rect x="64" y="576" width="1072" height="50" rx="14" fill="#3f1d24"/>
+  <text x="92" y="609" fill="#fecaca" font-family="Arial, sans-serif" font-size="18">Exclude prompts, completions, credentials, and raw retrieved documents by default.</text>
+</svg>

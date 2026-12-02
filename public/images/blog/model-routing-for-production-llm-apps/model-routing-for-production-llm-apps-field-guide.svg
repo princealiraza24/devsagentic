@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Policy-driven LLM model routing</title>
+  <desc id="description">Trusted task metadata selects an approved model route; deterministic validation controls bounded escalation and records the outcome.</desc>
+  <rect width="1200" height="675" rx="28" fill="#0b1220"/>
+  <text x="64" y="86" fill="#f8fafc" font-family="Arial, sans-serif" font-size="32" font-weight="700">Route by contract, validate by task</text>
+  <text x="64" y="126" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">A routing policy is versioned application logic—not a model-name string scattered in code.</text>
+  <rect x="64" y="220" width="236" height="168" rx="18" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="88" y="264" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="16" font-weight="700">TRUSTED INPUTS</text>
+  <text x="88" y="308" fill="#f8fafc" font-family="Arial, sans-serif" font-size="21" font-weight="700">Task + risk</text>
+  <text x="88" y="344" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="16">schema · data policy</text>
+  <path d="M300 304h48m-14-10 14 10-14 10" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <path d="M420 304h90m-14-10 14 10-14 10" fill="none" stroke="#a78bfa" stroke-width="4"/>
+  <path d="M382 266h38v-80h78m-14-10 14 10-14 10" fill="none" stroke="#a78bfa" stroke-width="4"/>
+  <rect x="354" y="220" width="238" height="168" rx="18" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="378" y="264" fill="#c4b5fd" font-family="Arial, sans-serif" font-size="16" font-weight="700">ROUTE POLICY</text>
+  <text x="378" y="308" fill="#f8fafc" font-family="Arial, sans-serif" font-size="21" font-weight="700">Select approved</text>
+  <text x="378" y="344" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="16">model + budget</text>
+  <rect x="510" y="154" width="250" height="122" rx="18" fill="#164e63" stroke="#22d3ee" stroke-width="2"/>
+  <text x="536" y="196" fill="#a5f3fc" font-family="Arial, sans-serif" font-size="16" font-weight="700">ROUTINE TASK</text>
+  <text x="536" y="238" fill="#f8fafc" font-family="Arial, sans-serif" font-size="20" font-weight="700">Efficient model</text>
+  <rect x="510" y="326" width="250" height="122" rx="18" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+  <text x="536" y="368" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="16" font-weight="700">COMPLEX TASK</text>
+  <text x="536" y="410" fill="#f8fafc" font-family="Arial, sans-serif" font-size="20" font-weight="700">Quality model</text>
+  <path d="M760 215h82v89m0 0h44m-14-10 14 10-14 10" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <rect x="886" y="220" width="250" height="168" rx="18" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text x="910" y="264" fill="#86efac" font-family="Arial, sans-serif" font-size="16" font-weight="700">VALIDATE</text>
+  <text x="910" y="308" fill="#f8fafc" font-family="Arial, sans-serif" font-size="21" font-weight="700">Schema + eval</text>
+  <text x="910" y="344" fill="#dcfce7" font-family="Arial, sans-serif" font-size="16">bounded escalation</text>
+  <rect x="64" y="520" width="1072" height="58" rx="14" fill="#111c2e"/>
+  <text x="600" y="557" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="18">Record route reason, resolved model, outcome, tokens, latency, and retry count.</text>
+</svg>
