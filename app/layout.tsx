@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Script from 'next/script';
 import {absoluteUrl, getSiteUrl, siteConfig} from '@/lib/site';
 import './globals.css'; // Global styles
 import Navbar from '@/components/Navbar';
@@ -32,6 +33,14 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3954182026426464"
+          strategy="afterInteractive"
+          async
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900" suppressHydrationWarning>
         <script
           type="application/ld+json"

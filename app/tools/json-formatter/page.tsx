@@ -90,6 +90,11 @@ export default function JsonFormatterPage() {
         the JSON you enter.
       </p>
       <article className="prose prose-slate mt-12 max-w-none">
+        <p>
+          The free online JSON formatter and validator helps developers, analysts, and students
+          make JSON easier to read and catch syntax errors. Paste data to format it locally in
+          your browser before reviewing API responses or configuration files.
+        </p>
         <h2>How to format JSON</h2>
         <p>
           Paste a JSON value into the input and select <strong>Format JSON</strong>. The formatter
@@ -157,6 +162,13 @@ export default function JsonFormatterPage() {
           <strong> Reset</strong> to clear the input and output. For the exact JSON syntax rules,
           see <a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener noreferrer">RFC 8259</a>.
         </p>
+        <h2>Frequently asked questions</h2>
+        <h3>Does the formatter upload my JSON?</h3>
+        <p>No. Parsing and formatting run in your browser; this tool does not upload or store the input.</p>
+        <h3>Does valid JSON mean it matches my API schema?</h3>
+        <p>No. The tool checks JSON syntax only, not whether the data meets an API contract or JSON Schema.</p>
+        <h3>Can it format large JSON files?</h3>
+        <p>It can format JSON that fits your browser&apos;s available memory; very large inputs may be slow.</p>
       </article>
     </div>
   );

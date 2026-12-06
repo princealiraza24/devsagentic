@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'LLM Token Estimator',
-  description: 'Estimate the approximate token count of a prompt before sending it to a language model.',
+  title: 'Free Online LLM Token Estimator',
+  description: 'Estimate prompt length with this free online LLM token estimator in your browser before sending text to an AI model or planning context and API usage.',
   alternates: { canonical: '/tools/token-estimator' },
 };
 

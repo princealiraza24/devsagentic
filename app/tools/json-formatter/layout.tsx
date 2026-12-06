@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'JSON Formatter and Validator',
-  description: 'Format JSON and check its syntax locally in your browser, with examples of common errors and troubleshooting tips.',
+  title: 'Free Online JSON Formatter and Validator',
+  description: 'Format and validate JSON with this free online JSON formatter and validator in your browser; inspect output and catch syntax errors without uploading data.',
   alternates: { canonical: '/tools/json-formatter' },
 };
 

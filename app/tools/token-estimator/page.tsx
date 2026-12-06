@@ -92,6 +92,11 @@ export default function TokenEstimator() {
       </div>
 
       <article className="prose prose-slate max-w-none">
+        <p>
+          The free online LLM token estimator helps prompt writers and AI developers approximate
+          text size before sending it to a model. Use the character-based estimate for early
+          context or cost planning, then check a provider-specific tokenizer for precise counts.
+        </p>
         <h2>How to use the estimator</h2>
         <ol>
           <li>Paste the prompt or text you want to inspect into the input box.</li>
@@ -131,6 +136,13 @@ export default function TokenEstimator() {
             OpenAI tokenizer
           </a>.
         </p>
+        <h2>Frequently asked questions</h2>
+        <h3>Does this tool give an exact token count?</h3>
+        <p>No. It estimates tokens from character count; actual counts depend on the model tokenizer and text.</p>
+        <h3>Does the estimator use a specific AI model?</h3>
+        <p>No. It provides a rough estimate for planning and does not run a provider-specific tokenizer.</p>
+        <h3>Is my text uploaded?</h3>
+        <p>No. The estimate is calculated in your browser, and this tool does not send the text to a server.</p>
       </article>
     </div>
   );

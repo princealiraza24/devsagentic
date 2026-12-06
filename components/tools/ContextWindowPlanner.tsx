@@ -85,6 +85,12 @@ export default function ContextWindowPlanner() {
         Budget only: token counts are your estimates. Actual tokenization, hidden provider overhead, tool schemas, and model-specific limits may differ. No input is uploaded.
       </p>
       <article className="prose prose-slate mt-10 max-w-none">
+        <p>
+          The free online LLM context window planner helps prompt engineers and AI developers
+          budget tokens across instructions, retrieval, history, tools, and output. Enter
+          estimates to see whether a request fits a model&apos;s stated capacity and how much
+          room remains.
+        </p>
         <h2>How to plan an LLM context window</h2>
         <p>
           Enter the context capacity documented for your selected model, then estimate how many

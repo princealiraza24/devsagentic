@@ -110,6 +110,11 @@ export default function JwtDecoder() {
         Never use decoded claims alone to grant access. Decoding is not signature verification. Avoid pasting production tokens into tools unless your security policy permits it.
       </p>
       <article className="prose prose-slate mt-10 max-w-none">
+        <p>
+          The free online JWT decoder helps developers inspect a signed token&apos;s header and
+          payload while debugging authentication flows. It decodes locally for inspection only;
+          it does not verify signatures or establish whether a token is trusted.
+        </p>
         <h2>What a JWT decoder shows</h2>
         <p>
           A JSON Web Token in compact signed form contains a header, a payload, and a signature

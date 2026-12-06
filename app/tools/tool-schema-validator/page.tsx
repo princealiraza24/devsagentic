@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import ToolSchemaValidator from '@/components/tools/ToolSchemaValidator';
 
 export const metadata: Metadata = {
-  title: 'AI Tool Schema Validator',
-  description: 'Check the structure and descriptions of MCP and function-calling JSON tool schemas.',
+  title: 'Free Online AI Tool Schema Validator',
+  description: 'Review MCP and function-calling JSON with this free online AI tool schema validator in your browser; spot missing names, descriptions, and schema issues.',
   alternates: { canonical: '/tools/tool-schema-validator' },
 };
 

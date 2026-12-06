@@ -96,6 +96,11 @@ export default function JsonSchemaGenerator() {
         Local processing: your sample JSON stays in this browser. Review the inferred required fields and restrictions before using a schema in production.
       </p>
       <article className="prose prose-slate mt-10 max-w-none">
+        <p>
+          The free online JSON Schema generator helps developers create a Draft 2020-12 starting
+          point from a representative JSON sample. Use the inferred structure to document or
+          validate API payloads, then adjust fields and constraints to match your contract.
+        </p>
         <h2>What this JSON Schema generator does</h2>
         <p>
           Paste one valid JSON value and generate a schema describing its observed structure.

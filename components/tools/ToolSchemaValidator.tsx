@@ -140,6 +140,12 @@ export default function ToolSchemaValidator() {
         The JSON is checked locally. Findings are guidance, not proof that a tool is safe, authorized, or valid for every provider.
       </p>
       <article className="prose prose-slate mt-10 max-w-none">
+        <p>
+          The free online AI tool schema validator helps AI developers review MCP and
+          function-calling JSON definitions before integration. It highlights basic structural
+          issues and description gaps so you can refine the interface without uploading schema
+          data.
+        </p>
         <h2>What the validator checks</h2>
         <p>
           Paste an MCP tool definition with <code>name</code>, <code>description</code>, and

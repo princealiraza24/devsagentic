@@ -85,6 +85,12 @@ export default function RagChunkVisualizer() {
         This is a local character-based preview, not a tokenizer or a production RAG pipeline. Text stays in your browser.
       </p>
       <article className="prose prose-slate mt-10 max-w-none">
+        <p>
+          The free online RAG chunk size visualizer helps developers experiment with
+          character-based chunk boundaries and overlap using sample text. Compare previews when
+          tuning retrieval settings, then evaluate the choices with representative queries and
+          a provider-specific tokenizer.
+        </p>
         <h2>How chunk size and overlap work</h2>
         <p>
           Paste text or use the sample, then adjust the target size and overlap. The visualizer

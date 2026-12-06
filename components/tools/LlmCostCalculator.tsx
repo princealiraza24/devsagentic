@@ -121,6 +121,11 @@ export default function LlmCostCalculator() {
       </p>
 
       <article className="prose prose-slate max-w-none">
+        <p>
+          The free online LLM API cost calculator helps AI developers and product teams estimate
+          monthly token spend across models. Enter request volume and current provider rates to
+          compare input and output costs before choosing a budget.
+        </p>
         <h2>How to estimate LLM API costs</h2>
         <p>
           Enter your expected requests per day and the average input and output tokens for one
@@ -142,6 +147,8 @@ export default function LlmCostCalculator() {
         <p>No. Provider rates can change and vary by model, region, and usage tier, so enter verified current prices rather than relying on stale presets.</p>
         <h3>Is the estimate an invoice prediction?</h3>
         <p>No. It is a simple token-based estimate. Tool calls, caching, discounts, multimodal inputs, retries, and other billable units may change your actual bill.</p>
+        <h3>Is my usage data uploaded?</h3>
+        <p>No. The calculator performs its estimates in your browser and does not upload usage or price data.</p>
         <h2>Make the estimate closer to your workload</h2>
         <p>
           If requests vary widely, estimate separate common and peak scenarios instead of
