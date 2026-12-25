@@ -18,6 +18,7 @@ export default function ArticleShell({ article, children }: { article: Article; 
             description: article.description,
             url: articleUrl,
             mainEntityOfPage: articleUrl,
+            ...(article.image ? { image: absoluteUrl(article.image) } : {}),
             datePublished: article.publishedAt,
             dateModified: article.updatedAt,
             author: {

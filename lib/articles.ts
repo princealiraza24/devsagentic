@@ -9,9 +9,91 @@ export type Article = {
   updatedAt: string;
   readingTime: string;
   path: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 export const articles: Article[] = [
+  {
+    slug: 'scoped-access-supabase-mcp',
+    title: 'Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need',
+    description:
+      'Supabase MCP scoped access explained: limit an AI agent to selected projects, keep it inside a user’s role, and require confirmation before risky database changes.',
+    category: 'AI Engineering',
+    tags: ['MCP', 'Supabase', 'AI Agents', 'Database Security'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-25',
+    updatedAt: '2026-12-25',
+    readingTime: '12 min read',
+    path: '/blog/scoped-access-supabase-mcp',
+    image: '/images/scoped-access-supabase-mcp.png',
+    imageAlt:
+      'Flow diagram showing an AI agent passing through project scope, role limits and confirmation before reaching a Supabase database',
+  },
+  {
+    slug: 'hybrid-search-rag-bm25-vector-reranking',
+    title: 'Hybrid Search for RAG: Combining BM25, Vector Retrieval, and Reranking',
+    description:
+      'Pure vector search misses exact terms like error codes and product names. Learn how hybrid search with BM25, reciprocal rank fusion, and reranking improves RAG retrieval quality.',
+    category: 'AI Engineering',
+    tags: ['RAG', 'Hybrid Search', 'BM25', 'Reranking'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-25',
+    updatedAt: '2026-12-25',
+    readingTime: '11 min read',
+    path: '/blog/hybrid-search-rag-bm25-vector-reranking',
+    image: '/images/hybrid-search-rag.png',
+    imageAlt:
+      'Flow diagram of hybrid search: a query goes to BM25 and vector search in parallel, results merge with rank fusion, then a reranker selects the final context',
+  },
+  {
+    slug: 'chunking-strategies-for-rag',
+    title: 'Chunking Strategies for RAG: Size, Overlap, and Structure That Actually Work',
+    description:
+      'Chunking decides what your RAG system can find. Compare fixed-size, recursive, structure-aware, and semantic chunking, and learn how to pick size and overlap with evaluation instead of guesswork.',
+    category: 'AI Engineering',
+    tags: ['RAG', 'Chunking', 'Embeddings', 'Retrieval'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-25',
+    updatedAt: '2026-12-25',
+    readingTime: '10 min read',
+    path: '/blog/chunking-strategies-for-rag',
+    image: '/images/chunking-strategies-rag.png',
+    imageAlt:
+      'Diagram comparing a document split into fixed-size chunks, structure-aware chunks following headings, and semantic chunks following topic changes',
+  },
+  {
+    slug: 'prompt-caching-llm-apps',
+    title: 'Prompt Caching for LLM Apps: Cut Cost and Latency Without Cutting Quality',
+    description:
+      'Prompt caching reuses the processed prefix of repeated prompts to reduce LLM cost and latency. Learn how to structure prompts, measure cache hit rates, and avoid the mistakes that silently disable caching.',
+    category: 'AI Engineering',
+    tags: ['LLMs', 'Prompt Caching', 'Cost Optimization', 'Latency'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-25',
+    updatedAt: '2026-12-25',
+    readingTime: '10 min read',
+    path: '/blog/prompt-caching-llm-apps',
+    image: '/images/prompt-caching-llm.png',
+    imageAlt:
+      'Diagram showing a stable prompt prefix of system instructions and documents being cached, with only the new user question processed on each request',
+  },
+  {
+    slug: 'designing-tools-for-ai-agents',
+    title: 'Designing Tools for AI Agents: APIs That Models Can Actually Use',
+    description:
+      'Agent failures are often tool-design failures. Learn how to name tools, write descriptions, shape inputs and outputs, and return errors so AI agents call your APIs correctly the first time.',
+    category: 'AI Engineering',
+    tags: ['AI Agents', 'Tool Calling', 'MCP', 'API Design'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-25',
+    updatedAt: '2026-12-25',
+    readingTime: '11 min read',
+    path: '/blog/designing-tools-for-ai-agents',
+    image: '/images/designing-tools-for-ai-agents.png',
+    imageAlt:
+      'Diagram of an AI agent choosing between well-described tools, with clear inputs, structured outputs, and helpful error messages feeding back into the loop',
+  },
   {
     slug: 'model-routing-for-production-llm-apps',
     title: 'Model Routing for Production LLM Apps: Cost, Latency, and Quality',

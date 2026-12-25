@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import ProductionArticleBody, { productionArticleSlugs } from '@/components/ProductionArticleBody';
+import MarkdownArticleBody from '@/components/MarkdownArticleBody';
+import { getArticle } from '@/lib/articles';
 
 type ArticleSection = {
   heading: string;
@@ -852,9 +854,32 @@ return synthesizeFromEvidence(question, evidence);`,
   },
 };
 
-export const newArticleSlugs = [...Object.keys(articleContent), ...productionArticleSlugs];
+export const markdownArticleSlugs = [
+  'scoped-access-supabase-mcp',
+  'hybrid-search-rag-bm25-vector-reranking',
+  'chunking-strategies-for-rag',
+  'prompt-caching-llm-apps',
+  'designing-tools-for-ai-agents',
+];
+
+export const newArticleSlugs = [
+  ...Object.keys(articleContent),
+  ...productionArticleSlugs,
+  ...markdownArticleSlugs,
+];
 
 export default function NewArticleBody({ slug }: { slug: string }): ReactNode {
+  if (markdownArticleSlugs.includes(slug)) {
+    const article = getArticle(slug);
+    if (!article?.image || !article.imageAlt) return null;
+    return (
+      <MarkdownArticleBody
+        slug={slug}
+        image={article.image}
+        imageAlt={article.imageAlt}
+      />
+    );
+  }
   const content = articleContent[slug];
   if (!content) return <ProductionArticleBody slug={slug} />;
 

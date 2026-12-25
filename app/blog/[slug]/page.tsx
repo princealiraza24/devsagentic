@@ -29,7 +29,7 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       authors: [article.author],
-      images: ['/opengraph-image'],
+      images: [article.image || '/opengraph-image'],
     },
   };
 }
