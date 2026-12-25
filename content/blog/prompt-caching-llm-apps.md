@@ -4,13 +4,13 @@ slug: "prompt-caching-llm-apps"
 description: "Prompt caching reuses the processed prefix of repeated prompts to reduce LLM cost and latency. Learn how to structure prompts, measure cache hit rates, and avoid the mistakes that silently disable caching."
 date: "2026-12-25"
 category: "AI Engineering"
-image: "/images/prompt-caching-llm.png"
-imageAlt: "Diagram showing a stable prompt prefix of system instructions and documents being cached, with only the new user question processed on each request"
+image: "/images/prompt-caching-llm-apps.png"
+imageAlt: "Prompt Caching for LLM Apps: Cut Cost and Latency Without Cutting Quality"
 ---
 
 # Prompt Caching for LLM Apps: Cut Cost and Latency Without Cutting Quality
 
-![Diagram showing a stable prompt prefix of system instructions and documents being cached, with only the new user question processed on each request](/images/prompt-caching-llm.png)
+![Prompt Caching for LLM Apps: Cut Cost and Latency Without Cutting Quality](/images/prompt-caching-llm-apps.png)
 
 Most production LLM prompts are mostly repetition. The same system instructions, the same tool definitions, the same retrieved documents or few-shot examples, sent again and again with only the user's latest message changing. You pay to process that repeated prefix on every request, and your users wait for it too.
 

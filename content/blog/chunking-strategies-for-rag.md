@@ -4,13 +4,13 @@ slug: "chunking-strategies-for-rag"
 description: "Chunking decides what your RAG system can find. Compare fixed-size, recursive, structure-aware, and semantic chunking, and learn how to pick size and overlap with evaluation instead of guesswork."
 date: "2026-12-25"
 category: "AI Engineering"
-image: "/images/chunking-strategies-rag.png"
-imageAlt: "Diagram comparing a document split into fixed-size chunks, structure-aware chunks following headings, and semantic chunks following topic changes"
+image: "/images/chunking-strategies-for-rag.png"
+imageAlt: "Chunking Strategies for RAG: Size, Overlap, and Structure That Actually Work"
 ---
 
 # Chunking Strategies for RAG: Size, Overlap, and Structure That Actually Work
 
-![Diagram comparing a document split into fixed-size chunks, structure-aware chunks following headings, and semantic chunks following topic changes](/images/chunking-strategies-rag.png)
+![Chunking Strategies for RAG: Size, Overlap, and Structure That Actually Work](/images/chunking-strategies-for-rag.png)
 
 Ask a team why their RAG answers are vague and they will blame the embedding model, the vector database, or the LLM. Often the real culprit is earlier and duller: chunking. Before anything can be retrieved, your documents are cut into pieces, and those cuts decide what a retrieved result can possibly contain. Cut in the wrong places and the perfect answer is split across two chunks, neither of which looks relevant on its own. Cut too large and every chunk is about everything, so nothing matches precisely.
 

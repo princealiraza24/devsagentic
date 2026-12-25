@@ -17,7 +17,7 @@ export default function BlogFilters({ articles, categories }: { articles: Articl
 
   return (
     <>
-      <div className="scrollbar-hide mb-12 flex space-x-4 overflow-x-auto border-b border-slate-200 pb-4" role="group" aria-label="Filter articles by category">
+      <div className="mb-12 flex flex-wrap gap-x-4 gap-y-2 border-b border-slate-200 pb-4" role="group" aria-label="Filter articles by category">
         {['All', ...categories].map((category) => (
           <button
             key={category}
@@ -34,7 +34,7 @@ export default function BlogFilters({ articles, categories }: { articles: Articl
           </button>
         ))}
       </div>
-      <div className="grid gap-8">
+      <div className="grid gap-8 md:grid-cols-2">
         {sortedArticles.map((article) => (
           <article key={article.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
             <ArticleThumbnail article={article} />

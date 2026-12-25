@@ -5,12 +5,12 @@ description: "Supabase MCP scoped access explained: limit an AI agent to selecte
 date: "2026-12-25"
 category: "AI Engineering"
 image: "/images/scoped-access-supabase-mcp.png"
-imageAlt: "Flow diagram showing an AI agent passing through project scope, role limits and confirmation before reaching a Supabase database"
+imageAlt: "Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need"
 ---
 
 # Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need
 
-![Flow diagram showing an AI agent passing through project scope, role limits and confirmation before reaching a Supabase database](/images/scoped-access-supabase-mcp.png)
+![Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need](/images/scoped-access-supabase-mcp.png)
 
 Connecting an AI agent to your database through the Model Context Protocol (MCP) feels like a superpower. The agent can inspect tables, write queries, check row counts, and help you debug a production issue without you copying SQL back and forth. It is also one of the fastest ways to give a probabilistic system more power than you intended. If the connection can reach every project in your organisation with broad permissions, a single misunderstood instruction can modify or delete data you never meant to expose. "The agent probably won't do that" is not a security model.
 

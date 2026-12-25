@@ -36,7 +36,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="py-24 px-4 text-center bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-4xl mx-auto space-y-6">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900">
             Architecting the Future of <br className="hidden md:block"/> 
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Agentic Workflows</span>
           </h1>
@@ -70,7 +70,7 @@ export default function HomePage() {
           {articles.slice(0, 3).map((article) => (
             <Link key={article.slug} href={article.path} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
               <ArticleThumbnail article={article} />
-              <div className="p-6">
+              <div className="p-6 md:p-8">
                 <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">{article.category}</span>
                 <h3 className="mt-3 text-xl font-bold text-slate-900 group-hover:text-blue-600">{article.title}</h3>
                 <p className="mt-3 line-clamp-3 leading-relaxed text-slate-600">{article.description}</p>

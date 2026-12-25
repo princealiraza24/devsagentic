@@ -5,12 +5,12 @@ description: "Agent failures are often tool-design failures. Learn how to name t
 date: "2026-12-25"
 category: "AI Engineering"
 image: "/images/designing-tools-for-ai-agents.png"
-imageAlt: "Diagram of an AI agent choosing between well-described tools, with clear inputs, structured outputs, and helpful error messages feeding back into the loop"
+imageAlt: "Designing Tools for AI Agents: APIs That Models Can Actually Use"
 ---
 
 # Designing Tools for AI Agents: APIs That Models Can Actually Use
 
-![Diagram of an AI agent choosing between well-described tools, with clear inputs, structured outputs, and helpful error messages feeding back into the loop](/images/designing-tools-for-ai-agents.png)
+![Designing Tools for AI Agents: APIs That Models Can Actually Use](/images/designing-tools-for-ai-agents.png)
 
 When an AI agent misbehaves — calls the wrong function, invents an ID, loops forever, or gives up — teams usually blame the model and start prompt-engineering. Often the real problem is the tool interface. Tools designed for human developers assume the caller reads documentation, remembers conventions, and debugs patiently. An agent has none of those advantages. It sees a name, a description, and a schema, and it decides in one pass.
 

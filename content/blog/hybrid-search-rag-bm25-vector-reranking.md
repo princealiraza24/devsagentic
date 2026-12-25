@@ -4,13 +4,13 @@ slug: "hybrid-search-rag-bm25-vector-reranking"
 description: "Pure vector search misses exact terms like error codes and product names. Learn how hybrid search with BM25, reciprocal rank fusion, and reranking improves RAG retrieval quality."
 date: "2026-12-25"
 category: "AI Engineering"
-image: "/images/hybrid-search-rag.png"
-imageAlt: "Flow diagram of hybrid search: a query goes to BM25 and vector search in parallel, results merge with rank fusion, then a reranker selects the final context"
+image: "/images/hybrid-search-rag-bm25-vector-reranking.png"
+imageAlt: "Hybrid Search for RAG: Combining BM25, Vector Retrieval, and Reranking"
 ---
 
 # Hybrid Search for RAG: Combining BM25, Vector Retrieval, and Reranking
 
-![Flow diagram of hybrid search: a query goes to BM25 and vector search in parallel, results merge with rank fusion, then a reranker selects the final context](/images/hybrid-search-rag.png)
+![Hybrid Search for RAG: Combining BM25, Vector Retrieval, and Reranking](/images/hybrid-search-rag-bm25-vector-reranking.png)
 
 Every RAG demo works beautifully until a real user asks about something specific. "What does error E-4021 mean?" "How do I reset the Model X200?" "Which clause covers late payment?" Pure vector search often returns documents that are *about* errors, resets, or payments in general, while missing the one chunk that contains the exact code, model number, or clause. The answer then sounds fluent and is quietly wrong.
 

@@ -68,24 +68,21 @@ export default function BlogPostPage() {
       />
       <header className="mb-10 text-center">
         <div className="text-sm font-medium text-blue-600 mb-2">Frontend Architecture</div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
           Why Client-Side Rendering Can Be Bad for SEO — and How Next.js Can Help
         </h1>
-        <div className="flex items-center justify-center space-x-2 text-slate-500 text-sm">
-          <span>By <a href="/author/ali-raza" className="hover:text-blue-600">{article.author}</a></span>
-          <span>•</span>
+        <div className="text-sm text-slate-500">
+          By{' '}<a href="/author/ali-raza" className="hover:text-blue-600">{article.author}</a>{' '}•{' '}
           <time dateTime={article.publishedAt}>
             {new Date(article.publishedAt).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
             })}
-          </time>
-          <span>•</span>
-          <span>{article.readingTime}</span>
+          </time>{' '}•{' '}{article.readingTime}
         </div>
         <p className="mt-3 text-sm text-slate-500">
-          Updated {new Date(article.updatedAt).toLocaleDateString('en-US', {
+          Updated{' '}{new Date(article.updatedAt).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric',

@@ -50,12 +50,11 @@ export default function ArticleShell({ article, children }: { article: Article; 
       />
       <header className="mb-10 text-center">
         <p className="mb-2 text-sm font-medium text-blue-600">{article.category}</p>
-        <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
           {article.title}
         </h1>
         <div className="text-sm text-slate-500">
-          By <a href="/author/ali-raza" className="hover:text-blue-600">{article.author}</a>
-          {' '}•{' '}
+          By{' '}<a href="/author/ali-raza" className="hover:text-blue-600">{article.author}</a>{' '}•{' '}
           <time dateTime={article.publishedAt}>
             {new Date(`${article.publishedAt}T12:00:00`).toLocaleDateString('en-US', {
               year: 'numeric',
@@ -66,7 +65,7 @@ export default function ArticleShell({ article, children }: { article: Article; 
           {' '}•{' '}{article.readingTime}
         </div>
         <p className="mt-3 text-sm text-slate-500">
-          Updated {new Date(`${article.updatedAt}T12:00:00`).toLocaleDateString('en-US', {
+          Updated{' '}{new Date(`${article.updatedAt}T12:00:00`).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric',

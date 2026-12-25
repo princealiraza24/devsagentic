@@ -9,11 +9,11 @@ export type Article = {
   updatedAt: string;
   readingTime: string;
   path: string;
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
 };
 
-export const articles: Article[] = [
+const articleEntries = [
   {
     slug: 'scoped-access-supabase-mcp',
     title: 'Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need',
@@ -26,9 +26,6 @@ export const articles: Article[] = [
     updatedAt: '2026-12-25',
     readingTime: '12 min read',
     path: '/blog/scoped-access-supabase-mcp',
-    image: '/images/scoped-access-supabase-mcp.png',
-    imageAlt:
-      'Flow diagram showing an AI agent passing through project scope, role limits and confirmation before reaching a Supabase database',
   },
   {
     slug: 'hybrid-search-rag-bm25-vector-reranking',
@@ -42,9 +39,6 @@ export const articles: Article[] = [
     updatedAt: '2026-12-25',
     readingTime: '11 min read',
     path: '/blog/hybrid-search-rag-bm25-vector-reranking',
-    image: '/images/hybrid-search-rag.png',
-    imageAlt:
-      'Flow diagram of hybrid search: a query goes to BM25 and vector search in parallel, results merge with rank fusion, then a reranker selects the final context',
   },
   {
     slug: 'chunking-strategies-for-rag',
@@ -58,9 +52,6 @@ export const articles: Article[] = [
     updatedAt: '2026-12-25',
     readingTime: '10 min read',
     path: '/blog/chunking-strategies-for-rag',
-    image: '/images/chunking-strategies-rag.png',
-    imageAlt:
-      'Diagram comparing a document split into fixed-size chunks, structure-aware chunks following headings, and semantic chunks following topic changes',
   },
   {
     slug: 'prompt-caching-llm-apps',
@@ -74,9 +65,6 @@ export const articles: Article[] = [
     updatedAt: '2026-12-25',
     readingTime: '10 min read',
     path: '/blog/prompt-caching-llm-apps',
-    image: '/images/prompt-caching-llm.png',
-    imageAlt:
-      'Diagram showing a stable prompt prefix of system instructions and documents being cached, with only the new user question processed on each request',
   },
   {
     slug: 'designing-tools-for-ai-agents',
@@ -90,9 +78,6 @@ export const articles: Article[] = [
     updatedAt: '2026-12-25',
     readingTime: '11 min read',
     path: '/blog/designing-tools-for-ai-agents',
-    image: '/images/designing-tools-for-ai-agents.png',
-    imageAlt:
-      'Diagram of an AI agent choosing between well-described tools, with clear inputs, structured outputs, and helpful error messages feeding back into the loop',
   },
   {
     slug: 'model-routing-for-production-llm-apps',
@@ -394,6 +379,12 @@ export const articles: Article[] = [
     path: '/blog/reliable-ai-agent-error-handling',
   },
 ];
+
+export const articles: Article[] = articleEntries.map((article) => ({
+  ...article,
+  image: `/images/${article.slug}.png`,
+  imageAlt: article.title,
+}));
 
 export function getArticle(slug: string): Article | undefined {
   return articles.find((article) => article.slug === slug);
