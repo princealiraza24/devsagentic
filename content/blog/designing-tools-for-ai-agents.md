@@ -124,6 +124,7 @@ Return errors that say why it failed, what to change, and explicitly not to retr
 
 ## Related reading
 
+- [MCP Config Generator](/tools/mcp-config-generator) — build a client-specific configuration for local MCP servers.
 - [Function Calling vs. MCP: How They Fit Together](/blog/function-calling-vs-mcp) — the protocols these tools travel over.
 - [MCP Explained: A Developer's Guide to Tools and Context](/blog/mcp-explained-for-developers) — hosts, clients, and servers.
 - [Designing Reliable Error Handling for AI Agent Workflows](/blog/reliable-ai-agent-error-handling) — retries, timeouts, and fallbacks around tool calls.

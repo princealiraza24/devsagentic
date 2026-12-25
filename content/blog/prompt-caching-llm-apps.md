@@ -130,6 +130,7 @@ No. Prompt caching reuses processing for an identical prefix. Semantic caching r
 
 ## Related reading
 
+- [LLM Cost Calculator](/tools/llm-cost-calculator) — compare cached and uncached input costs across models.
 - [Model Routing for Production LLM Apps: Cost, Latency, and Quality](/blog/model-routing-for-production-llm-apps) — the other big cost lever.
 - [RAG vs. Long Context: Choosing the Right Knowledge Strategy](/blog/rag-vs-long-context) — when documents belong in the prompt at all.
 - [Local LLM Inference vs. Hosted APIs: A Production Decision Guide](/blog/local-llm-inference-vs-hosted-apis) — the full cost picture.

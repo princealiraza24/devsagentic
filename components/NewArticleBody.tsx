@@ -198,7 +198,10 @@ return validateAndLimit(result);`,
       { title: 'MCP architecture concepts', url: 'https://modelcontextprotocol.io/docs/learn/architecture' },
       { title: 'MCP specification', url: 'https://modelcontextprotocol.io/specification' },
     ],
-    related: [{ title: 'MCP security for developers', href: '/blog/mcp-security-for-developers' }],
+    related: [
+      { title: 'MCP security for developers', href: '/blog/mcp-security-for-developers' },
+      { title: 'MCP Config Generator', href: '/tools/mcp-config-generator' },
+    ],
   },
   'rag-vs-fine-tuning': {
     takeaway:
@@ -669,7 +672,10 @@ return validateAndRedact(result);`,
       { title: 'Official Model Context Protocol introduction', url: 'https://modelcontextprotocol.io/introduction' },
       { title: 'MCP architecture concepts', url: 'https://modelcontextprotocol.io/docs/learn/architecture' },
     ],
-    related: [{ title: 'MCP security for developers', href: '/blog/mcp-security-for-developers' }],
+    related: [
+      { title: 'MCP security for developers', href: '/blog/mcp-security-for-developers' },
+      { title: 'MCP Config Generator', href: '/tools/mcp-config-generator' },
+    ],
   },
   'designing-multi-agent-systems': {
     takeaway:

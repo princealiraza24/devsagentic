@@ -185,6 +185,11 @@ export default function McpSecurityArticle() {
           structure and descriptions, but it cannot replace the authorization and implementation
           review described above.
         </p>
+        <p>
+          To assemble a client-specific server file, use the{' '}
+          <a href="/tools/mcp-config-generator">MCP Config Generator</a>; review each command,
+          permission, and secret placeholder before enabling a server.
+        </p>
 
         <h2>References</h2>
         <ul>

@@ -1,171 +1,351 @@
 'use client';
 
 import { useState } from 'react';
+import { llmPricingData, type ModelPrice } from '@/lib/llmPricing';
 
-type ModelPrice = {
-  id: number;
-  name: string;
-  inputRate: string;
-  outputRate: string;
-};
-
-const initialModels: ModelPrice[] = [
-  { id: 1, name: 'Model A', inputRate: '', outputRate: '' },
-  { id: 2, name: 'Model B', inputRate: '', outputRate: '' },
-  { id: 3, name: 'Model C', inputRate: '', outputRate: '' },
+const workloads = [
+  { name: 'Support chat', input: 3000, output: 500 },
+  { name: 'Coding agent', input: 40000, output: 2000 },
+  { name: 'Classification', input: 800, output: 50 },
+  { name: 'RAG Q&A', input: 6000, output: 600 },
 ];
 
+const providers = ['All providers', ...new Set(llmPricingData.models.map((model) => model.provider))];
+const tiers = ['All tiers', ...new Set(llmPricingData.models.map((model) => model.tier))];
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 4,
+  maximumFractionDigits: 6,
+});
+const priceCurrency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 4,
+});
+
+function isValidNonNegative(value: string) {
+  return value.trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0;
+}
+
 export default function LlmCostCalculator() {
-  const [requestsPerDay, setRequestsPerDay] = useState('1000');
-  const [inputTokens, setInputTokens] = useState('1000');
+  const [inputTokens, setInputTokens] = useState('3000');
   const [outputTokens, setOutputTokens] = useState('500');
-  const [models, setModels] = useState(initialModels);
+  const [requestsPerDay, setRequestsPerDay] = useState('1000');
+  const [cacheRate, setCacheRate] = useState(0);
+  const [daysPerMonth, setDaysPerMonth] = useState('30');
+  const [provider, setProvider] = useState('All providers');
+  const [tier, setTier] = useState('All tiers');
+  const [monthlySort, setMonthlySort] = useState<'ascending' | 'descending'>('ascending');
 
+  const inputsValid = [inputTokens, outputTokens, requestsPerDay, daysPerMonth].every(isValidNonNegative);
+  const input = Number(inputTokens);
+  const output = Number(outputTokens);
   const dailyRequests = Number(requestsPerDay);
-  const monthlyRequests = dailyRequests * 30;
-  const inputPerMonth = monthlyRequests * Number(inputTokens);
-  const outputPerMonth = monthlyRequests * Number(outputTokens);
-  const usageFields = [requestsPerDay, inputTokens, outputTokens];
-  const validUsage = usageFields.every((value) => value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0);
+  const days = Number(daysPerMonth);
+  const cacheFraction = cacheRate / 100;
 
-  function updateModel(id: number, field: 'name' | 'inputRate' | 'outputRate', value: string) {
-    setModels((current) => current.map((model) => model.id === id ? { ...model, [field]: value } : model));
+  const estimateFor = (model: ModelPrice) => {
+    const cachedRate = model.cachedInput ?? model.input;
+    const requestCost = (
+      input * (1 - cacheFraction) * model.input
+      + input * cacheFraction * cachedRate
+      + output * model.output
+    ) / 1_000_000;
+
+    return {
+      requestCost,
+      dailyCost: requestCost * dailyRequests,
+      monthlyCost: requestCost * dailyRequests * days,
+    };
+  };
+
+  const visibleModels = llmPricingData.models
+    .filter((model) =>
+      (provider === 'All providers' || model.provider === provider)
+      && (tier === 'All tiers' || model.tier === tier),
+    )
+    .sort((a, b) => {
+      const difference = estimateFor(a).monthlyCost - estimateFor(b).monthlyCost;
+      return monthlySort === 'ascending' ? difference : -difference;
+    });
+
+  const cheapestId = inputsValid ? visibleModels[0]?.id : undefined;
+
+  function applyWorkload(workload: (typeof workloads)[number]) {
+    setInputTokens(String(workload.input));
+    setOutputTokens(String(workload.output));
   }
-
-  function addModel() {
-    setModels((current) => current.length >= 6 ? current : [
-      ...current,
-      { id: Date.now(), name: `Model ${String.fromCharCode(65 + current.length)}`, inputRate: '', outputRate: '' },
-    ]);
-  }
-
-  function removeModel(id: number) {
-    setModels((current) => current.filter((model) => model.id !== id));
-  }
-
-  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <header className="mb-10 text-center">
-        <h1 className="mb-4 text-3xl font-extrabold text-slate-900">LLM API Cost Calculator</h1>
-        <p className="text-lg text-slate-600">Estimate monthly token costs and compare model prices using rates you provide.</p>
+        <h1 className="mb-4 text-3xl font-extrabold text-slate-900">
+          Multi-model LLM Cost Calculator
+        </h1>
+        <p className="text-lg text-slate-600">
+          Compare estimated input, cached-input, and output costs across model providers.
+        </p>
+        <p className="mt-3 text-sm font-medium text-amber-800" role="note">
+          Prices checked 25 December 2026 — verify on provider pricing pages
+        </p>
       </header>
 
-      <section className="mb-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-label="Usage assumptions">
-        <h2 className="mb-5 text-xl font-bold text-slate-900">Expected usage</h2>
-        <div className="grid gap-5 sm:grid-cols-3">
+      <section
+        className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        aria-labelledby="usage-heading"
+      >
+        <h2 id="usage-heading" className="mb-5 text-xl font-bold text-slate-900">Workload assumptions</h2>
+        <div className="mb-5 flex flex-wrap gap-2" aria-label="Preset workloads">
+          {workloads.map((workload) => (
+            <button
+              key={workload.name}
+              type="button"
+              onClick={() => applyWorkload(workload)}
+              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-800 hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              {workload.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="text-sm font-medium text-slate-700">
+            Input tokens per request
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              value={inputTokens}
+              onChange={(event) => setInputTokens(event.target.value)}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
+            />
+          </label>
+          <label className="text-sm font-medium text-slate-700">
+            Output tokens per request
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              value={outputTokens}
+              onChange={(event) => setOutputTokens(event.target.value)}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
+            />
+          </label>
           <label className="text-sm font-medium text-slate-700">
             Requests per day
-            <input type="number" min="0" value={requestsPerDay} onChange={(event) => setRequestsPerDay(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              value={requestsPerDay}
+              onChange={(event) => setRequestsPerDay(event.target.value)}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
+            />
           </label>
           <label className="text-sm font-medium text-slate-700">
-            Average input tokens per request
-            <input type="number" min="0" value={inputTokens} onChange={(event) => setInputTokens(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" />
-          </label>
-          <label className="text-sm font-medium text-slate-700">
-            Average output tokens per request
-            <input type="number" min="0" value={outputTokens} onChange={(event) => setOutputTokens(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            Days per month
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              value={daysPerMonth}
+              onChange={(event) => setDaysPerMonth(event.target.value)}
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"
+            />
           </label>
         </div>
-        <p className="mt-4 text-sm text-slate-500">
-          Estimate uses a 30-day month and the same average usage for every request. Enter rates in USD per one million tokens.
-        </p>
+
+        <label className="mt-6 block text-sm font-medium text-slate-700">
+          Cache hit rate: {cacheRate}%
+          <input
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value={cacheRate}
+            onChange={(event) => setCacheRate(Number(event.target.value))}
+            className="mt-2 block w-full accent-blue-600"
+          />
+          <span className="mt-1 flex justify-between text-xs text-slate-500">
+            <span>0% cached input</span>
+            <span>100% cached input</span>
+          </span>
+        </label>
+        {!inputsValid && (
+          <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">
+            Enter valid, non-negative numbers for each workload field.
+          </p>
+        )}
       </section>
 
-      <section className="mb-10 space-y-4" aria-label="Model prices">
-        <h2 className="text-xl font-bold text-slate-900">Compare model rates</h2>
-        {models.map((model) => {
-          const inputRate = Number(model.inputRate);
-          const outputRate = Number(model.outputRate);
-          const hasEnteredRates = model.inputRate !== '' || model.outputRate !== '';
-          const hasPrices = model.inputRate !== '' && model.outputRate !== ''
-            && Number.isFinite(inputRate) && Number.isFinite(outputRate)
-            && inputRate >= 0 && outputRate >= 0;
-          const estimate = hasPrices && validUsage
-            ? (inputPerMonth * inputRate + outputPerMonth * outputRate) / 1_000_000
-            : null;
+      <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-label="Model cost comparison">
+        <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">Estimated model costs</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Prices are USD per 1 million tokens. These estimates exclude provider-specific fees and discounts.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="text-sm font-medium text-slate-700">
+              Provider
+              <select
+                value={provider}
+                onChange={(event) => setProvider(event.target.value)}
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              >
+                {providers.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Tier
+              <select
+                value={tier}
+                onChange={(event) => setTier(event.target.value)}
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              >
+                {tiers.map((item) => (
+                  <option key={item} value={item}>
+                    {item === 'All tiers' ? item : `${item[0].toUpperCase()}${item.slice(1)}`}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
 
-          return (
-            <div key={model.id} className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
-              <label className="text-sm font-medium text-slate-700">
-                Model name
-                <input value={model.name} onChange={(event) => updateModel(model.id, 'name', event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" />
-              </label>
-              <label className="text-sm font-medium text-slate-700">
-                Input $ / 1M tokens
-                <input type="number" min="0" step="any" value={model.inputRate} onChange={(event) => updateModel(model.id, 'inputRate', event.target.value)} placeholder="e.g. 0.50" className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" />
-              </label>
-              <label className="text-sm font-medium text-slate-700">
-                Output $ / 1M tokens
-                <input type="number" min="0" step="any" value={model.outputRate} onChange={(event) => updateModel(model.id, 'outputRate', event.target.value)} placeholder="e.g. 2.00" className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" />
-              </label>
-              <div className="flex items-center justify-between gap-4 sm:block sm:text-right">
-                <p className="text-sm text-slate-500">Est. monthly</p>
-                <p className="text-xl font-bold text-blue-700">{estimate === null ? !validUsage ? 'Check usage' : hasEnteredRates && !hasPrices ? 'Check rates' : 'Enter rates' : money.format(estimate)}</p>
-                {models.length > 1 && (
-                  <button type="button" onClick={() => removeModel(model.id)} className="text-sm text-slate-500 underline sm:mt-2">Remove</button>
-                )}
-              </div>
-            </div>
-          );
-        })}
-        <button type="button" onClick={addModel} disabled={models.length >= 6} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
-          Add model (up to 6)
-        </button>
+        <div
+          className="overflow-x-auto rounded-lg border border-slate-200"
+          role="region"
+          aria-label="Scrollable model cost results"
+          tabIndex={0}
+        >
+          <table className="min-w-[1150px] w-full border-collapse text-left text-sm">
+            <caption className="sr-only">Estimated costs and token prices for available models</caption>
+            <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
+              <tr>
+                <th scope="col" className="px-3 py-3">Model</th>
+                <th scope="col" className="px-3 py-3">Provider</th>
+                <th scope="col" className="px-3 py-3">Tier</th>
+                <th scope="col" className="px-3 py-3">Input / 1M</th>
+                <th scope="col" className="px-3 py-3">Cached / 1M</th>
+                <th scope="col" className="px-3 py-3">Output / 1M</th>
+                <th scope="col" className="px-3 py-3">Cost / request</th>
+                <th scope="col" className="px-3 py-3">Cost / day</th>
+                <th
+                  scope="col"
+                  aria-sort={monthlySort === 'ascending' ? 'ascending' : 'descending'}
+                  className="px-3 py-3"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMonthlySort((sort) => sort === 'ascending' ? 'descending' : 'ascending')}
+                    className="font-bold hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                    aria-label={`Sort by monthly cost ${monthlySort === 'ascending' ? 'descending' : 'ascending'}`}
+                  >
+                    Cost / month {monthlySort === 'ascending' ? '↑' : '↓'}
+                  </button>
+                </th>
+                <th scope="col" className="px-3 py-3">Notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {visibleModels.map((model) => {
+                const estimates = estimateFor(model);
+                const isCheapest = model.id === cheapestId;
+                return (
+                  <tr key={model.id} className={isCheapest ? 'bg-emerald-50' : 'bg-white'}>
+                    <th scope="row" className="px-3 py-3 font-semibold text-slate-900">
+                      {model.model}
+                      {isCheapest && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-1 text-xs text-emerald-800">Cheapest</span>}
+                    </th>
+                    <td className="px-3 py-3">{model.provider}</td>
+                    <td className="px-3 py-3 capitalize">{model.tier}</td>
+                    <td className="px-3 py-3">{priceCurrency.format(model.input)}</td>
+                    <td className="px-3 py-3">
+                      {model.cachedInput === null ? (
+                        <span>Same as input<sup aria-label="See cached input note">*</sup></span>
+                      ) : priceCurrency.format(model.cachedInput)}
+                    </td>
+                    <td className="px-3 py-3">{priceCurrency.format(model.output)}</td>
+                    <td className="px-3 py-3">{inputsValid ? currency.format(estimates.requestCost) : '—'}</td>
+                    <td className="px-3 py-3">{inputsValid ? currency.format(estimates.dailyCost) : '—'}</td>
+                    <td className="px-3 py-3 font-semibold">{inputsValid ? currency.format(estimates.monthlyCost) : '—'}</td>
+                    <td className="max-w-64 px-3 py-3 text-xs text-slate-600">{model.note ?? '—'}</td>
+                  </tr>
+                );
+              })}
+              {visibleModels.length === 0 && (
+                <tr><td colSpan={10} className="px-3 py-6 text-center text-slate-600">No models match these filters.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-4 space-y-2 text-sm text-slate-600">
+          <p>
+            * No separate cached-input price is listed for this model, so cached tokens are estimated at its standard input rate.
+          </p>
+          <p>{llmPricingData.note}</p>
+          <ul className="list-disc space-y-1 pl-5">
+            {llmPricingData.sources.map((source) => (
+              <li key={source.provider}>
+                {source.provider} pricing source (checked {source.checked}):{' '}
+                <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
+                  source details
+                </a>
+                {' · '}
+                <a href={source.officialUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
+                  official pricing page
+                </a>
+                {' — '}{source.note}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-      {!validUsage && <p className="mb-5 rounded-lg bg-red-50 p-4 text-sm text-red-800" role="alert">Enter non-negative values for all usage assumptions.</p>}
-
-      <p className="mb-10 rounded-lg bg-blue-50 p-4 text-sm text-blue-900" role="note">
-        Estimates exclude discounts, cached-input rates, batching, image/audio charges, taxes, and provider-specific minimums. Check each provider&apos;s current pricing before budgeting. All calculations run in this browser; no rates or usage data are uploaded.
-      </p>
 
       <article className="prose prose-slate max-w-none">
         <p>
-          The free online LLM API cost calculator helps AI developers and product teams estimate
-          monthly token spend across models. Enter request volume and current provider rates to
-          compare input and output costs before choosing a budget.
-        </p>
-        <h2>How to estimate LLM API costs</h2>
-        <p>
-          Enter your expected requests per day and the average input and output tokens for one
-          request. Then add each provider&apos;s current input and output prices per million
-          tokens. The calculator multiplies the daily request count by 30 to estimate monthly
-          volume and applies each rate separately. Different input and output rates matter:
-          generated answers can cost more per token than the prompt sent to a model.
-        </p>
-        <h2>Example calculation</h2>
-        <p>
-          At 1,000 requests per day, with 1,000 input tokens and 500 output tokens per request,
-          a 30-day month contains about 30 million input tokens and 15 million output tokens.
-          At rates of $0.50 and $2.00 per million, respectively, the estimated total is
-          (30 × $0.50) + (15 × $2.00) = $45. Change the example assumptions and prices above
-          to match your workload.
+          This free LLM cost calculator compares estimated token spend across OpenAI, Anthropic,
+          and Google models. Adjust your workload assumptions and cache hit rate to compare costs
+          per request, day, and month before choosing a model or setting a budget.
         </p>
         <h2>Frequently asked questions</h2>
-        <h3>Are model prices filled in automatically?</h3>
-        <p>No. Provider rates can change and vary by model, region, and usage tier, so enter verified current prices rather than relying on stale presets.</p>
-        <h3>Is the estimate an invoice prediction?</h3>
-        <p>No. It is a simple token-based estimate. Tool calls, caching, discounts, multimodal inputs, retries, and other billable units may change your actual bill.</p>
-        <h3>Is my usage data uploaded?</h3>
-        <p>No. The calculator performs its estimates in your browser and does not upload usage or price data.</p>
-        <h2>Make the estimate closer to your workload</h2>
+        <h3>Are the prices guaranteed to be current?</h3>
         <p>
-          If requests vary widely, estimate separate common and peak scenarios instead of
-          treating one average as a guarantee. A customer-support assistant might have a short
-          single-turn question, while an agent workflow may include a large conversation history,
-          retrieved documents, and several tool calls. Count the tokens sent on each model call,
-          not just the original user message. If your application summarizes history or calls a
-          model repeatedly, those tokens contribute to the total as well.
+          No. Prices were checked on 25 December 2026 using the sources listed above. Providers
+          can change rates, tiers, or model availability; verify prices on their pricing pages
+          before making a budget decision.
         </p>
+        <h3>How does the cached-input estimate work?</h3>
         <p>
-          Providers may price cached input, batch jobs, audio, images, and reasoning tokens
-          differently or expose separate rates for them. This calculator intentionally uses one
-          input rate and one output rate so the arithmetic is easy to review. Break a complex
-          workload into separate calculations when it has multiple models or pricing tiers, and
-          compare the result with provider usage reports after a pilot. The{' '}
-          <a href="/tools/context-window-planner">Context Window Planner</a> can help reason
-          about how much context a single request is expected to contain.
+          The cache hit rate is applied to the input tokens in each request. When a model has a
+          listed cached-input rate, that rate is used for the cached portion. If no cached rate
+          is listed, the calculator uses the standard input rate and notes that assumption.
+        </p>
+        <h3>Why is Claude Haiku 5.5 marked with a context note?</h3>
+        <p>
+          The listed rate applies to prompts up to 100K tokens. The supplied pricing data notes
+          higher input and output rates for longer prompts; check Anthropic&apos;s current terms
+          for your exact request size.
+        </p>
+        <h3>Are batch discounts and tool fees included?</h3>
+        <p>
+          No. The comparison uses standard pay-as-you-go token prices and excludes batch
+          discounts, priority tiers, long-context pricing, cache writes or storage, search fees,
+          and other provider-specific charges.
+        </p>
+        <h3>How can I estimate my token counts?</h3>
+        <p>
+          Use the <a href="/tools/token-estimator">LLM Token Estimator</a> for a rough character-based
+          estimate, then use measured provider usage for production budgeting.
         </p>
       </article>
     </div>

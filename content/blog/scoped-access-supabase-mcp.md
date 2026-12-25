@@ -130,6 +130,7 @@ Check which projects are in scope and which role it acts as. Remove production f
 ## Related reading
 
 - [MCP Security for Developers: Trust Boundaries, Tools, and Tokens](/blog/mcp-security-for-developers) — the wider checklist this post builds on.
+- [MCP Config Generator](/tools/mcp-config-generator) — draft a client-specific server config, then check its permissions before use.
 - [Function Calling vs. MCP: How They Fit Together](/blog/function-calling-vs-mcp) — where MCP sits in the stack.
 - [Sandboxing AI Coding Agents: A Practical Security Boundary](/blog/sandboxing-ai-coding-agents) — isolation patterns for agent tooling.
 
