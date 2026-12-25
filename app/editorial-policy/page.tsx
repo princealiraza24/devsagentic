@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Editorial Policy',
-  description: 'How DevsAgentic researches, writes, reviews, and updates its content.',
+  description: 'How DevAgentic researches, writes, reviews, and updates its content.',
   alternates: { canonical: '/editorial-policy' },
 };
 
@@ -12,7 +12,7 @@ export default function EditorialPolicyPage() {
       <h1 className="text-4xl font-extrabold text-slate-900 mb-8">Editorial Policy</h1>
       <div className="prose prose-slate max-w-none">
         <p>
-          DevsAgentic publishes practical material about AI engineering, developer tooling, and
+          DevAgentic publishes practical material about AI engineering, developer tooling, and
           modern web development.
         </p>
         <h2>Our standards</h2>

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact DevsAgentic',
-  description: 'Contact DevsAgentic about corrections, collaboration, and technical questions.',
+  title: 'Contact DevAgentic',
+  description: 'Contact DevAgentic about corrections, collaboration, and technical questions.',
   alternates: { canonical: '/contact' },
 };
 

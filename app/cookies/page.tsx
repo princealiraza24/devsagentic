@@ -3,7 +3,7 @@ import {siteConfig} from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
-  description: 'Information about cookies and similar technologies used by DevsAgentic.',
+  description: 'Information about cookies and similar technologies used by DevAgentic.',
   alternates: { canonical: '/cookies' },
 };
 
@@ -14,7 +14,7 @@ export default function CookiesPage() {
       <div className="prose prose-slate max-w-none">
         <p><strong>Effective Date:</strong> November 3, 2026</p>
         <p>
-          This policy describes how cookies and similar technologies may be used on DevsAgentic.
+          This policy describes how cookies and similar technologies may be used on DevAgentic.
           The technologies in use can change when site features or third-party services change.
         </p>
         <h2>Essential technologies</h2>
@@ -41,7 +41,7 @@ export default function CookiesPage() {
         <h2>Tools and text you enter</h2>
         <p>
           The JSON Formatter and LLM Token Estimator process the text you enter in your browser
-          and do not send it to a DevsAgentic application API. See each tool page for its specific
+          and do not send it to a DevAgentic application API. See each tool page for its specific
           limitations.
         </p>
         <h2>Questions</h2>

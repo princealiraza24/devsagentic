@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: 'Terms governing use of DevsAgentic articles and developer tools.',
+  description: 'Terms governing use of DevAgentic articles and developer tools.',
   alternates: { canonical: '/terms' },
 };
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
       <div className="prose prose-slate max-w-none">
         <p><strong>Effective Date:</strong> November 3, 2026</p>
         <p>
-          By using DevsAgentic, you agree to use this website lawfully and respectfully. These
+          By using DevAgentic, you agree to use this website lawfully and respectfully. These
           terms apply to the articles, tools, and other content published on the site.
         </p>
         <h2>Content and tools</h2>
@@ -30,7 +30,7 @@ export default function TermsPage() {
         </p>
         <h2>Intellectual property</h2>
         <p>
-          Unless stated otherwise, DevsAgentic content is owned by DevsAgentic. You may link to
+          Unless stated otherwise, DevAgentic content is owned by DevAgentic. You may link to
           and quote reasonable portions with attribution, but do not republish complete articles
           or present them as your own.
         </p>

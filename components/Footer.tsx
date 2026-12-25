@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white py-8 mt-12">
       <div className="container mx-auto px-4 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-        <p>&copy; {year} DevsAgentic. All rights reserved.</p>
+        <p>&copy; {year} DevAgentic. All rights reserved.</p>
         <div className="flex w-full flex-wrap justify-center gap-x-4 gap-y-2 md:w-auto md:justify-start">
           <Link href="/terms" className="hover:text-slate-900 transition-colors">Terms</Link>
           <Link href="/cookies" className="hover:text-slate-900 transition-colors">Cookies</Link>

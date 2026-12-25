@@ -48,7 +48,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'DevsAgentic',
+              name: 'DevAgentic',
               url: getSiteUrl(),
               description: siteConfig.description,
               publisher: {

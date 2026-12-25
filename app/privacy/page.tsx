@@ -3,7 +3,7 @@ import {siteConfig} from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How DevsAgentic collects, uses, and protects information.',
+  description: 'How DevAgentic collects, uses, and protects information.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
         <p><strong>Effective Date:</strong> November 3, 2026</p>
 
         <p>
-          At DevsAgentic, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
+          At DevAgentic, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
         </p>
 
         <h2>1. Information We Collect</h2>
@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
 
         <h2>3. Disclosure of Your Information</h2>
         <p>
-          We will not sell, rent, or trade your personal information to third parties. We may share information we have collected about you in certain situations, such as to comply with legal obligations or to protect the rights and property of DevsAgentic.
+          We will not sell, rent, or trade your personal information to third parties. We may share information we have collected about you in certain situations, such as to comply with legal obligations or to protect the rights and property of DevAgentic.
         </p>
 
         <h2>4. Data Security</h2>
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
           If you have questions or comments about this Privacy Policy, please contact us at:
         </p>
         <p>
-          <strong>DevsAgentic</strong><br />
+          <strong>DevAgentic</strong><br />
           {siteConfig.privacyEmail}
         </p>
         <h2>6. Cookies and advertising</h2>

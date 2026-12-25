@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: 'DevsAgentic',
+  name: 'DevAgentic',
   description: 'Practical articles and tools for AI engineering, agentic workflows, and modern web development.',
   author: {
     name: 'Ali Raza',

@@ -114,7 +114,7 @@ export default function RagChunkVisualizer() {
         <h3>Does this understand Markdown or code structure?</h3>
         <p>It only prefers paragraph and whitespace boundaries. It does not parse Markdown, syntax trees, tables, or document semantics.</p>
         <h3>Does the text leave my browser?</h3>
-        <p>No. Chunking is performed in the browser, and this tool does not send the text to a DevsAgentic API.</p>
+        <p>No. Chunking is performed in the browser, and this tool does not send the text to a DevAgentic API.</p>
         <h2>How to interpret the preview</h2>
         <p>
           Each card shows the trimmed preview text, its measured character count, and offsets

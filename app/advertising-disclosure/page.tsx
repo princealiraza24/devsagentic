@@ -3,7 +3,7 @@ import {siteConfig} from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Advertising Disclosure',
-  description: 'How advertising and commercial relationships may appear on DevsAgentic.',
+  description: 'How advertising and commercial relationships may appear on DevAgentic.',
   alternates: { canonical: '/advertising-disclosure' },
 };
 
@@ -13,7 +13,7 @@ export default function AdvertisingDisclosurePage() {
       <h1 className="text-4xl font-extrabold text-slate-900 mb-8">Advertising Disclosure</h1>
       <div className="prose prose-slate max-w-none">
         <p>
-          DevsAgentic may display advertising to support the cost of publishing and maintaining
+          DevAgentic may display advertising to support the cost of publishing and maintaining
           the site. Advertisements are provided by third-party advertising partners and are
           separate from our editorial content.
         </p>

@@ -4,7 +4,7 @@ import { articles } from '@/lib/articles';
 
 export const metadata: Metadata = {
   title: 'Ali Raza, Author',
-  description: 'Learn about Ali Raza, the author and maintainer of DevsAgentic.',
+  description: 'Learn about Ali Raza, the author and maintainer of DevAgentic.',
   alternates: { canonical: '/author/ali-raza' },
 };
 
@@ -21,7 +21,7 @@ export default function AliRazaAuthorPage() {
           Next.js, AI agent workflows, developer tooling, and practical web architecture.
         </p>
         <p>
-          DevsAgentic documents implementation lessons from real projects and experiments. The
+          DevAgentic documents implementation lessons from real projects and experiments. The
           goal is to help developers make better technical decisions with clear examples and
           honest trade-offs.
         </p>

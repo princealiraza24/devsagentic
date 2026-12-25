@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     from: sender,
     to: recipient,
     replyTo: payload.email,
-    subject: `[DevsAgentic] ${payload.subject}`,
+    subject: `[DevAgentic] ${payload.subject}`,
     text: `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`,
   });
 

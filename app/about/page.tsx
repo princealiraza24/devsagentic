@@ -3,19 +3,19 @@ import Link from 'next/link';
 import {siteConfig} from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'About DevsAgentic',
-  description: 'Learn who maintains DevsAgentic and why we publish practical AI and web engineering content.',
+  title: 'About DevAgentic',
+  description: 'Learn who maintains DevAgentic and why we publish practical AI and web engineering content.',
   alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
-      <h1 className="text-4xl font-extrabold text-slate-900 mb-8">About DevsAgentic</h1>
+      <h1 className="text-4xl font-extrabold text-slate-900 mb-8">About DevAgentic</h1>
       
       <div className="prose prose-slate prose-lg max-w-none">
         <p>
-          Welcome to <strong>DevsAgentic</strong>. We are a technical blog and resource hub dedicated to exploring the frontier of web development and artificial intelligence.
+          Welcome to <strong>DevAgentic</strong>. We are a technical blog and resource hub dedicated to exploring the frontier of web development and artificial intelligence.
         </p>
         
         <p>
@@ -31,7 +31,7 @@ export default function AboutPage() {
 
         <h2>Who We Are</h2>
         <p>
-          DevsAgentic is maintained by Ali Raza, a software engineering student and founder of
+          DevAgentic is maintained by Ali Raza, a software engineering student and founder of
           Ionix Growth. The site documents practical experiments, implementation lessons, and
           engineering decisions from real-world web and AI projects.
         </p>

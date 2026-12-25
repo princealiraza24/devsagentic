@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-6xl">
-        <Link href="/" className="hover:text-blue-700 transition-colors" aria-label="DevsAgentic home">
+        <Link href="/" className="hover:text-blue-700 transition-colors" aria-label="DevAgentic home">
           <BrandMark />
         </Link>
         <nav className="hidden md:flex gap-6 items-center font-medium text-slate-600" aria-label="Primary navigation">

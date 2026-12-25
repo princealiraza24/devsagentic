@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'DevsAgentic - AI engineering and modern web development';
+export const alt = 'DevAgentic - AI engineering and modern web development';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           width: '100%',
         }}
       >
-        <div style={{ color: '#2563eb', fontSize: 32, fontWeight: 700 }}>DevsAgentic</div>
+        <div style={{ color: '#2563eb', fontSize: 32, fontWeight: 700 }}>DevAgentic</div>
         <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.1, marginTop: 24 }}>
           AI engineering and modern web development
         </div>

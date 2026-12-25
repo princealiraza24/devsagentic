@@ -152,7 +152,7 @@ export default function AIDashboardPrototype() {
     // Data is fetched AFTER the page loads.
     // Search engines may need to render the JavaScript before
     // they can discover and process this content.
-    fetch('https://api.devsagentic.com/v1/system-metrics')
+    fetch('https://api.devagentic.tech/v1/system-metrics')
       .then(res => res.json())
       .then(data => {
         setMetrics(data);
@@ -223,7 +223,7 @@ export default function AIDashboardPrototype() {
 
 export default async function ProductionAIDashboard() {
   // Data is fetched ON THE SERVER before the HTML is ever sent to the browser.
-  const res = await fetch('https://api.devsagentic.com/v1/system-metrics', {
+  const res = await fetch('https://api.devagentic.tech/v1/system-metrics', {
     next: { revalidate: 3600 } // Cache data for 1 hour to reduce API costs
   });
 

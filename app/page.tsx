@@ -24,7 +24,7 @@ const featuredTools = [
 ];
 
 export const metadata = {
-  title: 'DevsAgentic | AI Engineering and Web Development',
+  title: 'DevAgentic | AI Engineering and Web Development',
   description: 'Practical articles and tools for AI engineering, agentic workflows, and modern web development.',
   alternates: { canonical: '/' },
 };

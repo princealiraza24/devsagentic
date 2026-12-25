@@ -57,7 +57,7 @@ export default function JsonFormatterPage() {
               setInput(event.target.value);
               setError('');
             }}
-            placeholder='{"name":"DevsAgentic"}'
+            placeholder='{"name":"DevAgentic"}'
             className="min-h-80 w-full resize-y rounded-xl border border-slate-300 p-4 font-mono text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
             spellCheck={false}
           />
@@ -152,7 +152,7 @@ export default function JsonFormatterPage() {
         <h2>Privacy and practical limits</h2>
         <p>
           Formatting and parsing happen in this page&apos;s browser code; the JSON input is not
-          submitted to a DevsAgentic API. Avoid pasting secrets into any online tool unless you
+          submitted to a DevAgentic API. Avoid pasting secrets into any online tool unless you
           have reviewed how that service handles data. Very large documents may use significant
           memory in your browser, so for sensitive or unusually large files, use a trusted local
           editor.
