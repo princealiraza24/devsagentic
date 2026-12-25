@@ -17,7 +17,7 @@ export default async function MarkdownArticleBody({
   const filePath = path.join(process.cwd(), 'content', 'blog', `${slug}.md`);
   const source = await fs.readFile(filePath, 'utf8');
   const body = source
-    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, '')
     .replace(/^# .+\r?\n/, '')
     .replace(/^!\[[^\]]*\]\([^)]+\)\r?\n/, '');
 

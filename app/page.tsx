@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { articles } from '@/lib/articles';
+import ArticleThumbnail from '@/components/ArticleThumbnail';
 
 const featuredTools = [
   { href: '/tools/token-estimator', title: 'LLM Token Estimator', description: 'Estimate prompt size locally before testing an AI workflow.', icon: Calculator },
@@ -67,13 +68,16 @@ export default function HomePage() {
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {articles.slice(0, 3).map((article) => (
-            <Link key={article.slug} href={article.path} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-              <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">{article.category}</span>
-              <h3 className="mt-3 text-xl font-bold text-slate-900 group-hover:text-blue-600">{article.title}</h3>
-              <p className="mt-3 line-clamp-3 leading-relaxed text-slate-600">{article.description}</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">
-                Read guide <ArrowRight className="h-4 w-4" />
-              </span>
+            <Link key={article.slug} href={article.path} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+              <ArticleThumbnail article={article} />
+              <div className="p-6">
+                <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">{article.category}</span>
+                <h3 className="mt-3 text-xl font-bold text-slate-900 group-hover:text-blue-600">{article.title}</h3>
+                <p className="mt-3 line-clamp-3 leading-relaxed text-slate-600">{article.description}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">
+                  Read guide <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
             </Link>
           ))}
         </div>

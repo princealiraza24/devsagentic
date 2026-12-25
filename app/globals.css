@@ -9,3 +9,12 @@
 .article-cover {
   background: linear-gradient(135deg, #eff6ff 0%, #ffffff 52%, #eef2ff 100%);
 }
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

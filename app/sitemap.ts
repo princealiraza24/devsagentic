@@ -25,10 +25,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/author/ali-raza',
   ];
 
-  return [...pages, ...articles.map((article) => article.path)].map((path) => ({
-    url: absoluteUrl(path),
-    lastModified: new Date(),
-    changeFrequency: path.startsWith('/blog/') ? 'monthly' : 'weekly',
-    priority: path === '' ? 1 : path.startsWith('/blog/') ? 0.8 : 0.6,
-  }));
+  const articleByPath = new Map(articles.map((article) => [article.path, article]));
+
+  return [...pages, ...articles.map((article) => article.path)].map((path) => {
+    const article = articleByPath.get(path);
+    return {
+      url: absoluteUrl(path),
+      lastModified: article
+        ? new Date(`${article.updatedAt}T12:00:00Z`)
+        : new Date('2026-12-24T12:00:00Z'),
+      changeFrequency: path.startsWith('/blog/') ? 'monthly' : 'weekly',
+      priority: path === '' ? 1 : path.startsWith('/blog/') ? 0.8 : 0.6,
+    };
+  });
 }

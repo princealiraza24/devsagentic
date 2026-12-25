@@ -50,7 +50,7 @@ export default function ArticleShell({ article, children }: { article: Article; 
       />
       <header className="mb-10 text-center">
         <p className="mb-2 text-sm font-medium text-blue-600">{article.category}</p>
-        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           {article.title}
         </h1>
         <div className="text-sm text-slate-500">
@@ -63,7 +63,7 @@ export default function ArticleShell({ article, children }: { article: Article; 
               day: 'numeric',
             })}
           </time>
-          {' '}• {article.readingTime}
+          {' '}•{' '}{article.readingTime}
         </div>
         <p className="mt-3 text-sm text-slate-500">
           Updated {new Date(`${article.updatedAt}T12:00:00`).toLocaleDateString('en-US', {

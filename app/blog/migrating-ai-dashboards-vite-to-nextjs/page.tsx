@@ -68,7 +68,7 @@ export default function BlogPostPage() {
       />
       <header className="mb-10 text-center">
         <div className="text-sm font-medium text-blue-600 mb-2">Frontend Architecture</div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
           Why Client-Side Rendering Can Be Bad for SEO — and How Next.js Can Help
         </h1>
         <div className="flex items-center justify-center space-x-2 text-slate-500 text-sm">

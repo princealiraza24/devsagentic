@@ -30,12 +30,12 @@ export default function AgentErrorHandlingArticle() {
           <p className="mt-3 text-2xl font-bold text-slate-900">Designing agents that fail honestly</p>
         </div>
         <p className="mb-2 text-sm font-medium text-blue-600">{article.category}</p>
-        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           {article.title}
         </h1>
         <div className="text-sm text-slate-500">
           By <a href="/author/ali-raza" className="hover:text-blue-600">{article.author}</a> •{' '}
-          <time dateTime={article.publishedAt}>November 4, 2026</time> • {article.readingTime}
+          <time dateTime={article.publishedAt}>November 4, 2026</time> •{' '}{article.readingTime}
         </div>
         <p className="mt-3 text-sm text-slate-500">Updated November 4, 2026</p>
       </header>
