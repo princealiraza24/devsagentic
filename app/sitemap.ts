@@ -3,7 +3,7 @@ import {absoluteUrl} from '@/lib/site';
 import {articles} from '@/lib/articles';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = [
+  const staticPages = [
     '',
     '/about',
     '/advertising-disclosure',
@@ -25,17 +25,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/author/ali-raza',
   ];
 
-  const articleByPath = new Map(articles.map((article) => [article.path, article]));
+  const staticEntries: MetadataRoute.Sitemap = staticPages.map((path) => ({
+    url: absoluteUrl(path),
+    lastModified: new Date('2026-12-24T12:00:00Z'),
+    changeFrequency: path.startsWith('/blog/') ? 'monthly' : 'weekly',
+    priority: path === '' ? 1 : path.startsWith('/blog/') ? 0.8 : 0.6,
+  }));
+  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: absoluteUrl(article.path),
+    lastModified: new Date(`${article.updatedAt}T12:00:00Z`),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
 
-  return [...pages, ...articles.map((article) => article.path)].map((path) => {
-    const article = articleByPath.get(path);
-    return {
-      url: absoluteUrl(path),
-      lastModified: article
-        ? new Date(`${article.updatedAt}T12:00:00Z`)
-        : new Date('2026-12-24T12:00:00Z'),
-      changeFrequency: path.startsWith('/blog/') ? 'monthly' : 'weekly',
-      priority: path === '' ? 1 : path.startsWith('/blog/') ? 0.8 : 0.6,
-    };
-  });
+  return [...staticEntries, ...articleEntries];
 }
