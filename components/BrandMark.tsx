@@ -1,11 +1,15 @@
-import { Network } from 'lucide-react';
+import Image from 'next/image';
 
 export default function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2 font-bold text-blue-600">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
-        <Network className="h-5 w-5" aria-hidden="true" />
-      </span>
+      <Image
+        src="/logo.png"
+        alt="DevAgentic logo"
+        width={38}
+        height={38}
+        className="h-9 w-9"
+      />
       {!compact && <span>DevAgentic</span>}
     </span>
   );

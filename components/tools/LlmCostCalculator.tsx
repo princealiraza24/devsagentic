@@ -88,7 +88,7 @@ export default function LlmCostCalculator() {
           Compare estimated input, cached-input, and output costs across model providers.
         </p>
         <p className="mt-3 text-sm font-medium text-amber-800" role="note">
-          Prices checked 25 December 2026 — verify on provider pricing pages
+          Prices checked {llmPricingData.checked} — verify on provider pricing pages
         </p>
       </header>
 
@@ -320,7 +320,7 @@ export default function LlmCostCalculator() {
         <h2>Frequently asked questions</h2>
         <h3>Are the prices guaranteed to be current?</h3>
         <p>
-          No. Prices were checked on 25 December 2026 using the sources listed above. Providers
+          No. Prices were checked on {llmPricingData.checked} using the sources listed above. Providers
           can change rates, tiers, or model availability; verify prices on their pricing pages
           before making a budget decision.
         </p>

@@ -1,35 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { LucideIcon } from 'lucide-react';
-import {
-  Braces,
-  Calculator,
-  CircleDollarSign,
-  FileJson2,
-  KeyRound,
-  Layers,
-  ServerCog,
-  Scissors,
-  ShieldCheck,
-} from 'lucide-react';
-import { tools, type ToolIconName } from '@/lib/tools';
+import Image from 'next/image';
+import { tools } from '@/lib/tools';
 
 export const metadata: Metadata = {
   title: 'Developer Tools',
   description: 'Free browser-based tools for AI engineers and web developers.',
   alternates: { canonical: '/tools' },
-};
-
-const toolIcons: Record<ToolIconName, LucideIcon> = {
-  calculator: Calculator,
-  'circle-dollar-sign': CircleDollarSign,
-  layers: Layers,
-  scissors: Scissors,
-  braces: Braces,
-  'file-json': FileJson2,
-  'shield-check': ShieldCheck,
-  'key-round': KeyRound,
-  'server-cog': ServerCog,
 };
 
 export default function ToolsPage() {
@@ -41,18 +18,25 @@ export default function ToolsPage() {
           Small, privacy-conscious tools for AI engineering and modern web development.
         </p>
       </header>
-      <div className="grid gap-6 md:grid-cols-2">
-        {tools.map(({ href, title, description, icon }) => {
-          const Icon = toolIcons[icon];
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {tools.map(({ href, title, description, image }) => {
           return (
             <Link
               key={href}
               href={href}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
             >
-              <Icon className="mb-5 h-8 w-8 text-blue-600" />
-              <h2 className="mb-2 text-2xl font-bold text-slate-900">{title}</h2>
-              <p className="text-slate-600">{description}</p>
+              <Image
+                src={image}
+                alt=""
+                width={1200}
+                height={630}
+                className="aspect-[1200/630] w-full object-cover"
+              />
+              <div className="p-6">
+                <h2 className="mb-2 text-xl font-bold text-slate-900 group-hover:text-blue-600">{title}</h2>
+                <p className="text-slate-600">{description}</p>
+              </div>
             </Link>
           );
         })}

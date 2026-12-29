@@ -4,7 +4,7 @@ import ToolGuide from '@/components/tools/ToolGuide';
 
 const title = 'Free MCP Config Generator — Claude Code, Cursor & VS Code | DevAgentic';
 const description = 'Generate valid MCP server configuration JSON for Claude Code, Cursor, VS Code, Claude Desktop, or a generic MCP host. Runs entirely in your browser.';
-const image = '/images/mcp-config-generator.png';
+const image = '/images/tools/mcp-config-generator.png';
 
 export const metadata: Metadata = {
   title: { absolute: title },

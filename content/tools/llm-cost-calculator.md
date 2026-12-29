@@ -27,23 +27,3 @@ Watch the footnotes. Claude Haiku 5.5's low rate applies to prompts up to 100K t
 ## Worked example
 
 Say your app makes 10,000 requests a day, averaging 3,000 input tokens (60% cached) and 500 output tokens. On Claude Sonnet 5.6 ($2 input / $0.10 cached / $10 output per million) that is roughly $0.0078 per request, about $78 a day or $2,340 a month. The same workload on Claude Haiku 5.5 is under $200 a month. That gap is why routing and caching are engineering decisions, not afterthoughts.
-
-## FAQ
-
-**Is this LLM cost calculator free?**
-Yes, free with no sign-up, and it runs entirely in your browser.
-
-**How accurate are the prices?**
-Rates are standard list prices last checked on 25 December 2026 using the research sources listed with the model data; some checks rely on secondary sources. Providers change prices and retire models frequently, so verify each rate on the linked official pricing pages before budgeting.
-
-**Does it include prompt caching?**
-Yes. Set your expected cache hit rate and the calculator prices cached input at each model's cached rate where one is published.
-
-**What about batch API discounts?**
-Not included. Batch processing is typically 50% off input and output; halve the estimate if your workload can run asynchronously.
-
-**Why is output so much more expensive than input?**
-Generation is sequential and compute-heavy, while input processing is parallel. Budget for output length, and cap max tokens where quality allows.
-
-**Which model is cheapest overall?**
-For most workloads the budget tier — GPT-6 Luna, Claude Haiku 5.5, and Gemini Flash-Lite — but the cheapest model that fails your quality bar is the most expensive one. Test on your own evals.

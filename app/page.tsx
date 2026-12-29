@@ -1,28 +1,22 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
-  Braces,
-  Calculator,
-  CircleDollarSign,
-  FileJson2,
-  KeyRound,
-  Layers,
-  Scissors,
-  ShieldCheck,
 } from 'lucide-react';
 import { articles } from '@/lib/articles';
+import { tools } from '@/lib/tools';
 import ArticleThumbnail from '@/components/ArticleThumbnail';
-
-const featuredTools = [
-  { href: '/tools/token-estimator', title: 'LLM Token Estimator', description: 'Estimate prompt size locally before testing an AI workflow.', icon: Calculator },
-  { href: '/tools/json-formatter', title: 'JSON Formatter', description: 'Validate and format JSON without uploading it to a server.', icon: Braces },
-  { href: '/tools/llm-cost-calculator', title: 'LLM API Cost Calculator', description: 'Compare monthly token costs with current model prices.', icon: CircleDollarSign },
-  { href: '/tools/context-window-planner', title: 'Context Window Planner', description: 'Allocate tokens across context and output budgets.', icon: Layers },
-  { href: '/tools/rag-chunk-visualizer', title: 'RAG Chunk Visualizer', description: 'Preview text chunks and overlap before indexing.', icon: Scissors },
-  { href: '/tools/json-schema-generator', title: 'JSON Schema Generator', description: 'Generate a schema starting point from sample JSON.', icon: FileJson2 },
-  { href: '/tools/tool-schema-validator', title: 'AI Tool Schema Validator', description: 'Review common MCP and function-schema issues.', icon: ShieldCheck },
-  { href: '/tools/jwt-decoder', title: 'JWT Decoder', description: 'Decode token claims locally; signature verification is not performed.', icon: KeyRound },
+const popularToolTitles = [
+  'MCP Config Generator',
+  'LLM Cost Calculator',
+  'LLM Token Estimator',
+  'Context Window Planner',
+  'RAG Chunk Visualizer',
+  'JSON Formatter',
 ];
+const popularTools = popularToolTitles
+  .map((title) => tools.find((tool) => tool.title === title))
+  .filter((tool) => tool !== undefined);
 
 export const metadata = {
   title: 'DevAgentic | AI Engineering and Web Development',
@@ -51,6 +45,20 @@ export default function HomePage() {
             <Link href="/tools" className="inline-flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-6 py-3 rounded-lg font-medium hover:bg-slate-50 transition-colors">
               Try Tools
             </Link>
+          </div>
+          <div className="grid max-w-2xl grid-cols-3 gap-3 pt-8 mx-auto">
+            <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-4 shadow-sm">
+              <strong className="block text-2xl text-slate-900">{articles.length}</strong>
+              <span className="text-sm text-slate-600">Articles</span>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-4 shadow-sm">
+              <strong className="block text-2xl text-slate-900">{tools.length}</strong>
+              <span className="text-sm text-slate-600">Free Tools</span>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-4 shadow-sm">
+              <strong className="block text-2xl text-slate-900">100%</strong>
+              <span className="text-sm text-slate-600">Free</span>
+            </div>
           </div>
         </div>
       </section>
@@ -81,17 +89,28 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-        <div className="mt-16 mb-8">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-600">Browser utilities</p>
-          <h2 className="text-3xl font-bold text-slate-900">Tools for your daily workflow</h2>
+        <div className="mt-16 mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-600">Popular tools</p>
+            <h2 className="text-3xl font-bold text-slate-900">Popular Tools</h2>
+          </div>
+          <Link href="/tools" className="hidden items-center gap-2 text-sm font-semibold text-blue-600 hover:underline sm:inline-flex">
+            View all tools <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {featuredTools.map(({ href, title, description, icon: Icon }) => (
-            <Link key={href} href={href} className="flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-              <Icon className="h-8 w-8 shrink-0 text-blue-600" />
-              <div>
-                <h3 className="text-xl font-bold text-slate-900">{title}</h3>
-                <p className="mt-2 text-slate-600">{description}</p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {popularTools.map((tool) => (
+            <Link key={tool!.href} href={tool!.href} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+              <Image
+                src={tool!.image}
+                alt=""
+                width={1200}
+                height={630}
+                className="aspect-[1200/630] w-full object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600">{tool!.title}</h3>
+                <p className="mt-2 text-slate-600">{tool!.description}</p>
               </div>
             </Link>
           ))}
