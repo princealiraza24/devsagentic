@@ -19,7 +19,7 @@ export default function ToolsPage() {
         </p>
       </header>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {tools.map(({ href, title, description, image }) => {
+        {tools.map(({ href, title, description, image, imageAlt }) => {
           return (
             <Link
               key={href}
@@ -28,7 +28,7 @@ export default function ToolsPage() {
             >
               <Image
                 src={image}
-                alt=""
+                alt={imageAlt ?? ''}
                 width={1200}
                 height={630}
                 className="aspect-[1200/630] w-full object-cover"

@@ -15,6 +15,21 @@ export type Article = {
 
 const articleEntries = [
   {
+    slug: 'agents-md-guide',
+    title: 'AGENTS.md Explained: How to Guide AI Coding Agents in Your Repo',
+    description:
+      'AGENTS.md is the open Markdown format coding agents read before working in your repo. What to put in it, a full example, how it compares to README and .cursorrules, and best practices.',
+    category: 'AI Engineering',
+    tags: ['AGENTS.md', 'AI Agents', 'Coding Agents'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-31',
+    updatedAt: '2026-12-31',
+    readingTime: '7 min read',
+    path: '/blog/agents-md-guide',
+    image: '/images/blog/agents-md-guide.png',
+    imageAlt: 'AGENTS.md file guiding an AI coding agent in a repository',
+  },
+  {
     slug: 'scoped-access-supabase-mcp',
     title: 'Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need',
     description:
@@ -382,8 +397,9 @@ const articleEntries = [
 
 export const articles: Article[] = articleEntries.map((article) => ({
   ...article,
-  image: `/images/${article.slug}.png`,
-  imageAlt: article.title,
+  image: 'image' in article && article.image ? article.image : `/images/${article.slug}.png`,
+  imageAlt:
+    'imageAlt' in article && article.imageAlt ? article.imageAlt : article.title,
 }));
 
 export function getArticle(slug: string): Article | undefined {

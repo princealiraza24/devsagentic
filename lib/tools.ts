@@ -15,6 +15,7 @@ export type ToolDefinition = {
   description: string;
   icon: ToolIconName;
   image: string;
+  imageAlt?: string;
 };
 
 export const tools: ToolDefinition[] = [
@@ -38,6 +39,14 @@ export const tools: ToolDefinition[] = [
     description: 'Build valid, client-specific MCP server configuration JSON in your browser.',
     icon: 'server-cog',
     image: '/images/tools/mcp-config-generator.png',
+  },
+  {
+    href: '/tools/agents-md-generator',
+    title: 'AGENTS.md Generator',
+    description: 'Generate a ready-to-commit AGENTS.md for your repo — presets for Next.js, FastAPI, and generic projects.',
+    icon: 'file-json',
+    image: '/images/tools/agents-md-generator.png',
+    imageAlt: 'AGENTS.md Generator — create an AGENTS.md file in your browser',
   },
   {
     href: '/tools/context-window-planner',

@@ -931,6 +931,7 @@ return synthesizeFromEvidence(question, evidence);`,
 };
 
 export const markdownArticleSlugs = [
+  'agents-md-guide',
   'scoped-access-supabase-mcp',
   'hybrid-search-rag-bm25-vector-reranking',
   'chunking-strategies-for-rag',
