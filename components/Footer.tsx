@@ -14,6 +14,10 @@ export default function Footer() {
           <Link href="/privacy" className="hover:text-slate-900 transition-colors">Privacy Policy</Link>
           <Link href="/contact" className="hover:text-slate-900 transition-colors">Contact</Link>
           <Link href="/author/ali-raza" className="hover:text-slate-900 transition-colors">Author</Link>
+          <Link href="/mcp-servers" className="hover:text-slate-900 transition-colors">MCP Servers</Link>
+          <Link href="/skills" className="hover:text-slate-900 transition-colors">Agent Skills</Link>
+          <Link href="/agents" className="hover:text-slate-900 transition-colors">AI Agents</Link>
+          <Link href="/frameworks" className="hover:text-slate-900 transition-colors">Frameworks</Link>
         </div>
       </div>
     </footer>

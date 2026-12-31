@@ -110,6 +110,7 @@ throw new Error('Agent stopped at its execution limit');`,
     related: [
       { title: 'Designing reliable error handling for AI agent workflows', href: '/blog/reliable-ai-agent-error-handling' },
       { title: 'Eval-driven development for AI agents', href: '/blog/eval-driven-development-ai-agents' },
+      { title: 'types of AI agents', href: '/agents' },
     ],
   },
   'mcp-explained-for-developers': {
@@ -227,6 +228,7 @@ return validateAndLimit(result);`,
     related: [
       { title: 'MCP security for developers', href: '/blog/mcp-security-for-developers' },
       { title: 'MCP Config Generator', href: '/tools/mcp-config-generator' },
+      { title: 'best open source MCP servers', href: '/mcp-servers' },
     ],
   },
   'rag-vs-fine-tuning': {
@@ -841,6 +843,8 @@ return synthesizeFromEvidence(question, evidence);`,
     related: [
       { title: 'Eval-driven development for AI agents', href: '/blog/eval-driven-development-ai-agents' },
       { title: 'Spec-driven development for AI coding agents', href: '/blog/spec-driven-development-ai-coding-agents' },
+      { title: 'AI agents overview', href: '/agents' },
+      { title: 'AI agent frameworks', href: '/frameworks' },
     ],
   },
   'structured-outputs-for-llm-apis': {

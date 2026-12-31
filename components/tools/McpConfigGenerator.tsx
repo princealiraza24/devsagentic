@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Check, Copy, Download, Plus, Trash2 } from 'lucide-react';
+import Link from 'next/link';
 
 const clients = [
   'Claude Code',
@@ -241,6 +242,9 @@ export default function McpConfigGenerator() {
         <h1 className="mb-4 text-3xl font-extrabold text-slate-900">MCP Config Generator</h1>
         <p className="text-lg text-slate-600">
           Create a ready-to-edit Model Context Protocol server configuration for your client.
+        </p>
+        <p className="mt-3 text-sm font-semibold text-blue-600 hover:underline">
+          <Link href="/mcp-servers">browse MCP servers</Link>
         </p>
       </header>
 

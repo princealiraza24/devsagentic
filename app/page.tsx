@@ -65,14 +65,22 @@ export default function HomePage() {
 
       {/* Featured content */}
       <section className="py-20 px-4 max-w-6xl mx-auto w-full">
-        <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-600">From the blog</p>
             <h2 className="text-3xl font-bold text-slate-900">Practical engineering guides</h2>
           </div>
-          <Link href="/blog" className="hidden items-center gap-2 text-sm font-semibold text-blue-600 hover:underline sm:inline-flex">
-            View all <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/agents" className="text-sm font-semibold text-blue-600 hover:underline">
+              AI agents
+            </Link>
+            <Link href="/frameworks" className="text-sm font-semibold text-blue-600 hover:underline">
+              agent frameworks
+            </Link>
+            <Link href="/blog" className="hidden items-center gap-2 text-sm font-semibold text-blue-600 hover:underline sm:inline-flex">
+              View all <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {articles.slice(0, 3).map((article) => (
@@ -89,14 +97,19 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-        <div className="mt-16 mb-8 flex items-end justify-between gap-4">
+        <div className="mt-16 mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-600">Popular tools</p>
             <h2 className="text-3xl font-bold text-slate-900">Popular Tools</h2>
           </div>
-          <Link href="/tools" className="hidden items-center gap-2 text-sm font-semibold text-blue-600 hover:underline sm:inline-flex">
-            View all tools <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/mcp-servers" className="text-sm font-semibold text-blue-600 hover:underline">
+              MCP servers list
+            </Link>
+            <Link href="/tools" className="hidden items-center gap-2 text-sm font-semibold text-blue-600 hover:underline sm:inline-flex">
+              View all tools <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {popularTools.map((tool) => (

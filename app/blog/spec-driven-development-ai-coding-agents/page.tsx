@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import ArticleShell from '@/components/ArticleShell';
 import { getArticle } from '@/lib/articles';
 
@@ -214,6 +215,8 @@ Out of scope:
           Yes. Start with one narrow task, write clear trigger conditions and steps, add examples,
           then test it on real work and refine where the agent drifts.
         </p>
+
+        <p><Link href="/skills">reusable agent skills</Link></p>
 
         <h2>References</h2>
         <ul>
