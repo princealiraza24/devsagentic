@@ -30,6 +30,34 @@ const articleEntries = [
     imageAlt: 'AGENTS.md file guiding an AI coding agent in a repository',
   },
   {
+    slug: 'langgraph-guide',
+    title: 'LangGraph Explained: Build Stateful AI Agents with Graphs',
+    description:
+      'LangGraph models an AI agent as a graph of state, nodes, and edges. Learn how it works, see a complete Python example, and decide when to use it instead of plain LangChain chains.',
+    category: 'AI Engineering',
+    tags: ['LangGraph', 'LangChain', 'AI Agents', 'Agent Frameworks'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-31',
+    updatedAt: '2026-12-31',
+    readingTime: '7 min read',
+    path: '/blog/langgraph-guide',
+    image: '/images/blog/langgraph-guide.png',
+  },
+  {
+    slug: 'a2a-protocol-guide',
+    title: 'What Is the A2A Protocol? Agent2Agent Explained',
+    description:
+      'The A2A (Agent2Agent) protocol lets AI agents discover each other and delegate work as peers. Agent Cards, tasks, messages and artifacts explained, plus how A2A differs from MCP.',
+    category: 'AI Engineering',
+    tags: ['A2A', 'AI Agents', 'Agent Protocols', 'MCP'],
+    author: 'Ali Raza',
+    publishedAt: '2026-12-31',
+    updatedAt: '2026-12-31',
+    readingTime: '7 min read',
+    path: '/blog/a2a-protocol-guide',
+    image: '/images/blog/a2a-protocol-guide.png',
+  },
+  {
     slug: 'scoped-access-supabase-mcp',
     title: 'Scoped Access for Supabase MCP: Give AI Agents Only the Database Access They Need',
     description:

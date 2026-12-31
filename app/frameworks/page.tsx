@@ -123,6 +123,11 @@ export default function FrameworksPage() {
               >
                 <h3 className="mb-2 text-lg font-bold text-slate-900">{framework.name} —</h3>
                 <p className="leading-relaxed text-slate-700">{framework.description}</p>
+                {framework.name === 'LangGraph' && (
+                  <p className="mt-3 text-sm font-semibold text-blue-600 hover:underline">
+                    <Link href="/blog/langgraph-guide">Read the LangGraph guide</Link>
+                  </p>
+                )}
               </article>
             ))}
           </div>

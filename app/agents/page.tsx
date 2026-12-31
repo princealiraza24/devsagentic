@@ -117,7 +117,7 @@ export default function AgentsPage() {
                   {agent.description}
                   {agent.name === 'Multi-agent systems' && (
                     <>
-                      {' '}Our guide to <Link href="/blog/designing-multi-agent-systems">designing multi-agent systems</Link> covers when the split is worth it.
+                      {' '}Our guide to <Link href="/blog/designing-multi-agent-systems">designing multi-agent systems</Link> covers when the split is worth it. For agent-to-agent communication, read the <Link href="/blog/a2a-protocol-guide">A2A protocol guide</Link>.
                     </>
                   )}
                 </p>

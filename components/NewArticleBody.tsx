@@ -932,6 +932,8 @@ return synthesizeFromEvidence(question, evidence);`,
 
 export const markdownArticleSlugs = [
   'agents-md-guide',
+  'langgraph-guide',
+  'a2a-protocol-guide',
   'scoped-access-supabase-mcp',
   'hybrid-search-rag-bm25-vector-reranking',
   'chunking-strategies-for-rag',
