@@ -19,8 +19,8 @@ const popularTools = popularToolTitles
   .filter((tool) => tool !== undefined);
 
 export const metadata = {
-  title: 'DevAgentic | AI Engineering and Web Development',
-  description: 'Practical articles and tools for AI engineering, agentic workflows, and modern web development.',
+  title: 'DevAgentic — Dev Agentic AI Engineering Guides and Free Tools',
+  description: 'DevAgentic (dev agentic) is a practical AI engineering site: guides on MCP servers, RAG, and AI agents, plus free browser tools for LLM developers.',
   alternates: { canonical: '/' },
 };
 
@@ -35,7 +35,7 @@ export default function HomePage() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Agentic Workflows</span>
           </h1>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Explore deep technical insights, modern web development strategies, and robust tooling for the next generation of AI-powered applications.
+            DevAgentic is where dev agentic engineering gets practical: deep guides on MCP servers, RAG, and AI agents, plus free tools for building AI-powered applications.
           </p>
           <div className="flex justify-center gap-4 pt-6">
             <Link href="/blog" className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">

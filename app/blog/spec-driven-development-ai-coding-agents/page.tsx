@@ -187,6 +187,34 @@ Out of scope:
           <li>Run focused checks and inspect the full diff before accepting the change.</li>
         </ul>
 
+        <h2>Frequently asked questions</h2>
+        <h3>What are agent skills?</h3>
+        <p>
+          Agent skills are reusable instruction packages that teach an AI agent how to perform a
+          specific task — a workflow, a coding convention, or a tool&apos;s usage — so the
+          behaviour is consistent across sessions instead of re-prompted each time.
+        </p>
+
+        <h3>Where can I find agent skills to install?</h3>
+        <p>
+          Skills are shared in marketplaces, GitHub repositories, and curated pages. Our agent
+          skills page collects reusable skills by task; read any skill before installing it,
+          since it may instruct an agent to run commands.
+        </p>
+
+        <h3>How do agent skills differ from MCP servers?</h3>
+        <p>
+          A skill tells the agent <em>how</em> to do a job; an MCP server gives the agent
+          <em>tools</em> to do it with. They combine well: a skill can describe the workflow while
+          MCP servers provide the file, database, or API access it needs.
+        </p>
+
+        <h3>Can I write my own agent skill?</h3>
+        <p>
+          Yes. Start with one narrow task, write clear trigger conditions and steps, add examples,
+          then test it on real work and refine where the agent drifts.
+        </p>
+
         <h2>References</h2>
         <ul>
           <li>

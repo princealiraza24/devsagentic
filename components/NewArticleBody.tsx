@@ -13,7 +13,7 @@ type ArticleSection = {
 type ArticleContent = {
   takeaway: string;
   sections: ArticleSection[];
-  faqs: { question: string; answer: string }[];
+  faqs: { question: string; answer: ReactNode }[];
   references: { title: string; url: string }[];
   related?: { title: string; href: string }[];
 };
@@ -191,6 +191,32 @@ return validateAndLimit(result);`,
         question: 'Are MCP tools the same as model function calling?',
         answer:
           'They are related but distinct. A model API can represent a tool call, while MCP defines a reusable client-server protocol for discovering and invoking capabilities. They can be used together.',
+      },
+      {
+        question: 'What is an MCP server?',
+        answer:
+          "An MCP server exposes tools, resources, and prompts to an AI application through the Model Context Protocol. The host application connects, discovers the server's capabilities, and lets the model call its tools during a task.",
+      },
+      {
+        question: 'What are some examples of MCP servers?',
+        answer:
+          'Common examples include filesystem servers for local files, database servers for querying data, Git servers for repositories, and fetch or search servers for web content. Our open source MCP servers list groups practical options by job.',
+      },
+      {
+        question: 'How do I add an MCP server to my client?',
+        answer: (
+          <>
+            Add the server&apos;s command or URL to your client&apos;s MCP configuration JSON,
+            including any environment variables it needs, then restart the client. The
+            free <a href="/tools/mcp-config-generator">MCP Config Generator</a> on this site
+            builds that JSON for common clients.
+          </>
+        ),
+      },
+      {
+        question: 'Are MCP servers secure?',
+        answer:
+          'The protocol itself does not make a server safe. Security comes from scoping: run only servers you trust, grant narrow permissions, prefer read-only or project-scoped credentials, and confirm before write or delete actions.',
       },
     ],
     references: [
@@ -766,6 +792,46 @@ return synthesizeFromEvidence(question, evidence);`,
         question: 'Should agents share a conversation history?',
         answer:
           'Only when necessary. Passing a small task-specific result is often clearer and safer than sharing a full transcript.',
+      },
+      {
+        question: 'What is LangGraph used for?',
+        answer:
+          'LangGraph is used to build stateful LLM applications and agents as graphs: nodes do work, edges decide what happens next, and shared state is passed along. It fits workflows that branch, loop, pause for human approval, or need to resume after a failure.',
+      },
+      {
+        question: 'Is LangGraph the same as LangChain?',
+        answer:
+          'No. LangChain provides components such as model wrappers, prompts, and retrievers. LangGraph is a lower-level orchestration library for controlling the flow between steps. They can be used together, but LangGraph does not require LangChain.',
+      },
+      {
+        question: 'When should I use LangGraph instead of a simple agent loop?',
+        answer:
+          'Use a simple loop when the flow is linear and short. Reach for LangGraph when you need explicit state, conditional branching, checkpoints, retries, or a human-in-the-loop step that must survive restarts.',
+      },
+      {
+        question: 'Does LangGraph support multi-agent systems?',
+        answer:
+          'Yes. Separate agents or sub-graphs can be composed as nodes, each with its own state and tools, with a supervisor or routing step deciding which agent acts next.',
+      },
+      {
+        question: 'What is the A2A protocol in AI?',
+        answer:
+          'A2A (Agent2Agent) is a protocol that lets AI agents discover each other and delegate tasks across systems. One agent publishes an agent card describing its skills; another agent can then send it tasks and receive results, without sharing internal tools or state.',
+      },
+      {
+        question: 'How is A2A different from MCP?',
+        answer:
+          'MCP connects an agent to tools and data through servers. A2A connects agents to other agents. In practice they complement each other: an agent can use MCP for its own tools while using A2A to hand work to a specialist agent.',
+      },
+      {
+        question: 'Who created the A2A protocol?',
+        answer:
+          'A2A was introduced by Google and developed as an open protocol with industry partners, so agents built on different frameworks can interoperate.',
+      },
+      {
+        question: 'When would I use A2A instead of a normal API?',
+        answer:
+          'Use a normal API when the interface is fixed and known. A2A helps when the other side is itself an agent that needs to negotiate tasks, stream progress, and return structured results over a longer-running interaction.',
       },
     ],
     references: [
