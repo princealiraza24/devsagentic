@@ -12,7 +12,7 @@ export default function CookiesPage() {
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1 className="text-4xl font-extrabold text-slate-900 mb-8">Cookie Policy</h1>
       <div className="prose prose-slate max-w-none">
-        <p><strong>Effective Date:</strong> November 3, 2026</p>
+        <p><strong>Last updated:</strong> December 31, 2026</p>
         <p>
           This policy describes how cookies and similar technologies may be used on DevAgentic.
           The technologies in use can change when site features or third-party services change.
@@ -43,7 +43,7 @@ export default function CookiesPage() {
           have given your consent through the consent message shown on this website, in
           line with Google&apos;s EU user consent requirements. You can change or withdraw
           your consent at any time through the consent options available on this website,
-          or by clearing cookies in your browser and revisiting the site.
+          or by clearing cookies in your browser and revisiting the site. When personalized ads are served to visitors in the EEA, the UK, or Switzerland, consent is gathered through a consent management platform (CMP) certified by Google and integrated with the IAB Transparency and Consent Framework, such as Google's Privacy & messaging consent message, in line with Google's EU user consent policy. The consent message identifies the advertising technology providers that may receive your data.
         </p>
         <h2>Advertising cookies</h2>
         <p>
@@ -52,11 +52,17 @@ export default function CookiesPage() {
           including ads based on your prior visits to this and other websites. Learn
           more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.
         </p>
+        <p>
+          Third parties, including Google and its advertising partners, may be placing and reading cookies on your browser, or using web beacons, IP addresses, or similar identifiers to collect information as a result of ad serving on this website. These technologies can be first-party or third-party cookies, local storage, or pixels/web beacons, and they may be used to serve and measure ads, limit how often you see the same ad, detect invalid traffic and fraud, and — where you have consented or where it is otherwise permitted — personalize the ads you see.
+        </p>
         <h2>How to opt out</h2>
         <ul>
           <li>
             <strong>Personalized ads:</strong> Turn off ad personalization in Google Ads Settings:
             <a href="https://adssettings.google.com"> https://adssettings.google.com</a>.
+          </li>
+          <li>
+            Industry opt-out: Opt out of interest-based advertising from many participating companies through the Digital Advertising Alliance at optout.aboutads.info (https://optout.aboutads.info). This choice is stored in a cookie in your browser, so repeat it if you clear cookies or switch browsers or devices.
           </li>
           <li>
             <strong>Browser controls:</strong> Most browsers let you block or delete cookies in their

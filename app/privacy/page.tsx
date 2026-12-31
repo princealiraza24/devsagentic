@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       <h1 className="text-4xl font-extrabold text-slate-900 mb-8">Privacy Policy</h1>
       
       <div className="prose prose-slate max-w-none">
-        <p><strong>Effective Date:</strong> November 3, 2026</p>
+        <p><strong>Last updated:</strong> December 31, 2026</p>
 
         <p>
           At DevAgentic, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
@@ -42,28 +42,26 @@ export default function PrivacyPolicyPage() {
         <p>
           We will not sell, rent, or trade your personal information to third parties. We may share information we have collected about you in certain situations, such as to comply with legal obligations or to protect the rights and property of DevAgentic.
         </p>
+        <p>
+          When advertising or analytics services are enabled on this website, the providers of those services — including Google — may collect and receive information as described in the cookies and advertising sections below. Each such provider processes that information under its own privacy policy.
+        </p>
 
         <h2>4. Data Security</h2>
         <p>
           We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.
         </p>
 
-        <h2>5. Contact Us</h2>
-        <p>
-          If you have questions or comments about this Privacy Policy, please contact us at:
-        </p>
-        <p>
-          <strong>DevAgentic</strong><br />
-          {siteConfig.privacyEmail}
-        </p>
-        <h2>6. Cookies and advertising</h2>
+        <h2>5. Cookies and advertising</h2>
         <p>
           We may use essential cookies and, after the required consent is obtained, analytics or
           advertising technologies provided by third parties. These providers may process browser,
           device, and usage information to measure performance or deliver relevant advertising.
           See our <a href="/cookies">Cookie Policy</a> for more information and available choices.
         </p>
-        <h2>Advertising cookies and third-party ad serving</h2>
+        <h2>6. Advertising cookies and third-party ad serving</h2>
+        <p>
+          Third parties may be placing and reading cookies on your browser, or using web beacons or IP addresses to collect information as a result of ad serving on this website. This includes Google and its advertising partners, whose technologies may collect information such as your IP address, browser and device identifiers, and pages viewed, in order to serve, measure, and — where permitted — personalize advertising.
+        </p>
         <p>
           DevAgentic uses, or plans to use, third-party advertising services, including
           Google AdSense, to display advertisements on this website. These third-party
@@ -83,7 +81,8 @@ export default function PrivacyPolicyPage() {
         </p>
         <p>
           You can opt out of personalized advertising by visiting Google Ads Settings:
-          <a href="https://adssettings.google.com"> https://adssettings.google.com</a>. Turning off
+          <a href="https://adssettings.google.com"> https://adssettings.google.com</a>.
+          You may also opt out of interest-based advertising from many participating companies through the Digital Advertising Alliance at optout.aboutads.info (https://optout.aboutads.info). Opt-outs are stored per browser and device, so you may need to repeat them if you clear cookies or use a different browser. Turning off
           ad personalization does not remove ads from this website; it means the ads you
           see will be less relevant to your interests. You can also control or delete
           cookies through your browser settings at any time. Blocking cookies may affect
@@ -94,6 +93,18 @@ export default function PrivacyPolicyPage() {
           the future. If they do, they may use cookies and similar technologies in the
           same way, subject to their own privacy policies. We will update this page if
           our advertising partners change.
+        </p>
+        <h2>7. Consent for visitors in the EEA, the UK and Switzerland</h2>
+        <p>
+          If you are visiting from the European Economic Area (EEA), the United Kingdom, or Switzerland, we will obtain your consent, where legally required, for the use of cookies or other local storage and for the collection, sharing, and use of your personal data for advertising personalization, in line with Google's EU user consent policy. When personalized ads are served to visitors in these regions, consent is gathered through a consent management platform (CMP) certified by Google and integrated with the IAB Transparency and Consent Framework, such as Google's Privacy & messaging consent message. You can change or withdraw your consent at any time through the consent options available on this website. If you do not consent, you may still see non-personalized ads.
+        </p>
+        <h2>8. Contact Us</h2>
+        <p>
+          If you have questions or comments about this Privacy Policy, please contact us at:
+        </p>
+        <p>
+          <strong>DevAgentic</strong><br />
+          {siteConfig.privacyEmail}
         </p>
       </div>
     </div>
