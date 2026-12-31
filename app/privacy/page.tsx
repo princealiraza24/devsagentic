@@ -63,6 +63,38 @@ export default function PrivacyPolicyPage() {
           device, and usage information to measure performance or deliver relevant advertising.
           See our <a href="/cookies">Cookie Policy</a> for more information and available choices.
         </p>
+        <h2>Advertising cookies and third-party ad serving</h2>
+        <p>
+          DevAgentic uses, or plans to use, third-party advertising services, including
+          Google AdSense, to display advertisements on this website. These third-party
+          vendors, including Google, use cookies and similar technologies to serve ads
+          based on your prior visits to this website and other websites.
+        </p>
+        <p>
+          Google&apos;s use of advertising cookies enables it and its partners to serve ads to
+          you based on your visits to this site and other sites on the Internet. These
+          cookies may be used to measure ad performance, limit how often you see the same
+          ad, detect invalid traffic and fraud, and — where you have given consent or
+          where it is otherwise permitted — personalize the ads you see.
+        </p>
+        <p>
+          You can learn how Google uses information from sites and apps that use its
+          services here: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.
+        </p>
+        <p>
+          You can opt out of personalized advertising by visiting Google Ads Settings:
+          <a href="https://adssettings.google.com"> https://adssettings.google.com</a>. Turning off
+          ad personalization does not remove ads from this website; it means the ads you
+          see will be less relevant to your interests. You can also control or delete
+          cookies through your browser settings at any time. Blocking cookies may affect
+          how some parts of this website work.
+        </p>
+        <p>
+          Other third-party ad networks or vendors may also serve ads on this website in
+          the future. If they do, they may use cookies and similar technologies in the
+          same way, subject to their own privacy policies. We will update this page if
+          our advertising partners change.
+        </p>
       </div>
     </div>
   );

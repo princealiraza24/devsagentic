@@ -30,13 +30,47 @@ export default function CookiesPage() {
           Where applicable law requires consent, those technologies should not be enabled before
           the required consent is obtained.
         </p>
-        <h2>Your choices</h2>
+        <h2>Your choices and consent</h2>
         <p>
-          This site does not currently provide a dedicated cookie preference center. You can
-          manage or block cookies through your browser settings; blocking essential cookies may
-          affect site functionality. If we add analytics or advertising that requires an
-          on-site consent choice, we will provide an appropriate consent mechanism before
-          enabling those technologies for visitors who must be asked.
+          When you first visit DevAgentic, we may ask for your consent before using
+          non-essential cookies, such as advertising and personalization cookies.
+          Essential cookies that are needed for the website to function and stay secure
+          do not require consent.
+        </p>
+        <p>
+          If you are visiting from the European Economic Area (EEA), the United Kingdom,
+          or Switzerland, personalized advertising cookies will only be used where you
+          have given your consent through the consent message shown on this website, in
+          line with Google&apos;s EU user consent requirements. You can change or withdraw
+          your consent at any time through the consent options available on this website,
+          or by clearing cookies in your browser and revisiting the site.
+        </p>
+        <h2>Advertising cookies</h2>
+        <p>
+          We use, or plan to use, Google AdSense and similar advertising services.
+          Google and its partners use advertising cookies to serve and measure ads,
+          including ads based on your prior visits to this and other websites. Learn
+          more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.
+        </p>
+        <h2>How to opt out</h2>
+        <ul>
+          <li>
+            <strong>Personalized ads:</strong> Turn off ad personalization in Google Ads Settings:
+            <a href="https://adssettings.google.com"> https://adssettings.google.com</a>.
+          </li>
+          <li>
+            <strong>Browser controls:</strong> Most browsers let you block or delete cookies in their
+            settings. Blocking all cookies may break parts of this website.
+          </li>
+          <li>
+            <strong>Consent message:</strong> Where a consent message is shown, use it to accept,
+            reject, or customize non-essential cookies, and revisit it whenever you want
+            to change your choice.
+          </li>
+        </ul>
+        <p>
+          Opting out of personalized advertising does not stop ads from appearing; the
+          ads simply will not be tailored to your interests.
         </p>
         <h2>Tools and text you enter</h2>
         <p>

@@ -18,7 +18,7 @@ Prompt caching exists to stop paying twice. Providers can reuse the processed fo
 
 ## How prompt caching works
 
-When a model processes a prompt, it builds internal state — often described as key-value cache — for every token. If the next request begins with exactly the same tokens, that state can be reused instead of recomputed. Providers expose this in two broad ways: automatic caching, where the platform detects matching prefixes itself, and explicit cache markers, where you declare which part of the prompt to cache.
+When a model processes a prompt, it builds internal state — often described as key-value cache — for every token. If the next request begins with exactly the same tokens, that state can be reused instead of recomputed. Providers expose this in two broad ways: automatic caching ([OpenAI's prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching)), where the platform detects matching prefixes itself, and explicit cache markers ([Anthropic's prompt caching documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)), where you declare which part of the prompt to cache.
 
 Three properties matter regardless of provider. First, matching is prefix-based and exact: one changed token early in the prompt invalidates everything after it. Second, caches have a minimum size, so tiny prompts may not qualify. Third, caches expire — typically minutes to an hour of inactivity, varying by provider — so caching rewards steady traffic more than occasional bursts.
 

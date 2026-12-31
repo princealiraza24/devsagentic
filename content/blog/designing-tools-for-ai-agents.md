@@ -24,7 +24,7 @@ A useful test: if two tools' descriptions could be swapped without anyone notici
 
 Also consider the level of abstraction. Exposing raw database queries gives the agent power and a thousand ways to fail. Exposing `search_orders(customer_id, status)` gives it a safe, legible operation. Design tools around tasks your users actually ask for, not around your internal tables. You can always add a lower-level tool later for the cases the task tools cannot cover, ideally behind stricter permissions.
 
-## Names and descriptions are the interface
+## Names and descriptions are the interface ([Anthropic's guide to writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents))
 
 The model chooses tools largely from names and descriptions, so write them like microcopy, not like code comments.
 
@@ -36,7 +36,7 @@ Names should be verb-first and specific: `search_orders`, `create_refund`, `get_
 
 ## Inputs: make the right call easy
 
-Schemas are where you prevent whole classes of failure.
+Schemas are where you prevent whole classes of failure ([the MCP tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#structured-content)).
 
 **Use enums for fixed choices.** If status can be `open`, `pending`, or `closed`, say so in the schema. Free-text fields invite creative values like "in progress" that your backend rejects.
 

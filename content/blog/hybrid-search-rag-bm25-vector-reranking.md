@@ -14,7 +14,7 @@ imageAlt: "Hybrid Search for RAG: Combining BM25, Vector Retrieval, and Rerankin
 
 Every RAG demo works beautifully until a real user asks about something specific. "What does error E-4021 mean?" "How do I reset the Model X200?" "Which clause covers late payment?" Pure vector search often returns documents that are *about* errors, resets, or payments in general, while missing the one chunk that contains the exact code, model number, or clause. The answer then sounds fluent and is quietly wrong.
 
-The fix is not a bigger embedding model. It is hybrid search: run keyword search and vector search side by side, merge their results intelligently, and rerank the shortlist before it reaches the model. This post explains why each stage exists, how to combine scores without drowning in tuning, and how to tell whether the extra complexity is actually helping.
+The fix is not a bigger embedding model. It is hybrid search ([Supabase's hybrid search guide](https://supabase.com/docs/guides/ai/hybrid-search)): run keyword search and vector search side by side, merge their results intelligently, and rerank the shortlist before it reaches the model. This post explains why each stage exists, how to combine scores without drowning in tuning, and how to tell whether the extra complexity is actually helping.
 
 ## Why vector search alone is not enough
 
@@ -22,7 +22,7 @@ Embeddings capture meaning. A query about "refunds" will match a document about 
 
 But embeddings compress text into a fixed-size vector, and compression loses detail. Rare tokens — error codes, SKUs, names, version numbers, exact phrases from a contract — get averaged into the overall meaning of the chunk. Two chunks about different error codes can sit very close together in vector space because everything else about them is similar. The retriever returns a neighbour, not the match.
 
-Keyword search has the opposite profile. BM25, the classic ranking function behind most full-text search, rewards exact term matches, rare terms, and sensible term frequency. It has no idea that "refund" and "money-back" are related, but if the user typed E-4021, BM25 will find E-4021.
+Keyword search has the opposite profile. BM25, the classic ranking function behind most full-text search, rewards exact term matches, rare terms, and sensible term frequency. It has no idea that "refund" and "money-back" are related, but if the user typed E-4021, BM25 will find E-4021. For Postgres, see [keyword search in Postgres](https://supabase.com/docs/guides/ai/keyword-search).
 
 Users type both kinds of queries, often in the same sentence: "How do I fix error E-4021 on the X200?" You need both retrievers.
 
@@ -32,7 +32,7 @@ A practical hybrid pipeline has four stages:
 
 1. **Retrieve in parallel.** Send the query to a BM25 index and a vector index. Ask each for more candidates than you need — for example, 50 from each if your final context is 5 chunks.
 2. **Merge with rank fusion.** Combine the two ranked lists into one. Reciprocal Rank Fusion (RRF) is the standard choice because it uses positions, not raw scores, so you do not need BM25 scores and cosine similarities to be on the same scale.
-3. **Rerank the shortlist.** A cross-encoder reranker reads the query and each candidate chunk together and scores actual relevance. This is slower than embedding search, which is why you only run it on 20–50 candidates.
+3. **Rerank the shortlist.** A cross-encoder reranker reads the query and each candidate chunk together and scores actual relevance. See [Cohere's reranking documentation](https://docs.cohere.com/docs/rerank-overview). This is slower than embedding search, which is why you only run it on 20–50 candidates.
 4. **Select final context.** Take the top chunks that fit your token budget, deduplicate near-identical chunks, and pass them to the model with source metadata.
 
 Each stage fixes a different failure. BM25 fixes exact-term misses. Vector search fixes vocabulary mismatch. RRF fixes score-scale mismatch. Reranking fixes the ordering mistakes both retrievers make.

@@ -1,0 +1,51 @@
+# DevAgentic
+
+> DevAgentic is a practical AI engineering site by Ali Raza: hands-on guides on AI agents, MCP, RAG, LLM apps and backend engineering, plus free browser-based developer tools. No signup; tools run in the browser.
+
+## Main sections
+
+- [Home](https://www.devagentic.tech/): Overview, popular tools and latest articles.
+- [Blog](https://www.devagentic.tech/blog): All AI engineering articles.
+- [Free Developer Tools](https://www.devagentic.tech/tools): All free browser-based tools.
+- [About](https://www.devagentic.tech/about): What DevAgentic is and who it is for.
+- [Author — Ali Raza](https://www.devagentic.tech/author/ali-raza): Author bio, projects and published articles.
+- [Contact](https://www.devagentic.tech/contact): How to get in touch.
+
+## Free tools
+
+- [MCP Config Generator](https://www.devagentic.tech/tools/mcp-config-generator): Generate MCP server configuration JSON for Claude Code, Cursor, VS Code, Windsurf, Gemini CLI and Codex.
+- [LLM Cost Calculator](https://www.devagentic.tech/tools/llm-cost-calculator): Compare GPT, Claude and Gemini API pricing and estimate monthly LLM cost.
+- [Token Estimator](https://www.devagentic.tech/tools/token-estimator): Estimate token counts for prompts before sending them to an LLM.
+- [Context Window Planner](https://www.devagentic.tech/tools/context-window-planner): Plan how prompts, history and retrieved context fit a model's context window.
+- [RAG Chunk Visualizer](https://www.devagentic.tech/tools/rag-chunk-visualizer): Visualize how documents split into chunks for RAG pipelines.
+- [JSON Formatter](https://www.devagentic.tech/tools/json-formatter): Format and validate JSON in the browser.
+- [JSON Schema Generator](https://www.devagentic.tech/tools/json-schema-generator): Generate a JSON Schema from example JSON.
+- [Tool Schema Validator](https://www.devagentic.tech/tools/tool-schema-validator): Validate AI agent tool/function schemas.
+- [JWT Decoder](https://www.devagentic.tech/tools/jwt-decoder): Decode and inspect JSON Web Tokens locally in the browser.
+
+## Latest articles
+
+- [Scoped Access for Supabase MCP](https://www.devagentic.tech/blog/scoped-access-supabase-mcp): Limit an AI agent's Supabase MCP access to selected projects and the connecting member's role.
+- [Hybrid Search for RAG: BM25, Vector Search and Reranking](https://www.devagentic.tech/blog/hybrid-search-rag-bm25-vector-reranking): Combine keyword and semantic search with reciprocal rank fusion and reranking.
+- [Chunking Strategies for RAG](https://www.devagentic.tech/blog/chunking-strategies-for-rag): How chunk size, overlap and splitting strategy affect retrieval quality.
+- [Prompt Caching for LLM Apps](https://www.devagentic.tech/blog/prompt-caching-llm-apps): Cut LLM cost and latency by reusing cached prompt prefixes on Anthropic and OpenAI.
+- [Designing Tools for AI Agents](https://www.devagentic.tech/blog/designing-tools-for-ai-agents): Tool names, descriptions, schemas and responses that agents use reliably.
+
+## Key guides
+
+- [What Are AI Agents?](https://www.devagentic.tech/blog/what-are-ai-agents): A practical introduction to AI agents and the agent loop.
+- [MCP Explained for Developers](https://www.devagentic.tech/blog/mcp-explained-for-developers): What the Model Context Protocol is and how servers, clients and tools fit together.
+- [Function Calling vs MCP](https://www.devagentic.tech/blog/function-calling-vs-mcp): When to use provider function calling and when to use MCP.
+- [Building a RAG Pipeline](https://www.devagentic.tech/blog/building-a-rag-pipeline): End-to-end retrieval-augmented generation, from ingestion to answers.
+- [How Vector Databases Work](https://www.devagentic.tech/blog/how-vector-databases-work): Embeddings, indexes and similarity search explained.
+- [RAG vs Fine-Tuning](https://www.devagentic.tech/blog/rag-vs-fine-tuning): Choosing between retrieval and fine-tuning for LLM apps.
+- [Structured Outputs for LLM APIs](https://www.devagentic.tech/blog/structured-outputs-for-llm-apis): Getting reliable JSON out of language models.
+- [MCP Security for Developers](https://www.devagentic.tech/blog/mcp-security-for-developers): Threats and safeguards when agents call MCP tools.
+
+## Policies
+
+- [Privacy Policy](https://www.devagentic.tech/privacy)
+- [Cookie Policy](https://www.devagentic.tech/cookies)
+- [Terms](https://www.devagentic.tech/terms)
+- [Editorial Policy](https://www.devagentic.tech/editorial-policy)
+- [Advertising Disclosure](https://www.devagentic.tech/advertising-disclosure)

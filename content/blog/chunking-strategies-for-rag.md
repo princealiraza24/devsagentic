@@ -14,7 +14,7 @@ imageAlt: "Chunking Strategies for RAG: Size, Overlap, and Structure That Actual
 
 Ask a team why their RAG answers are vague and they will blame the embedding model, the vector database, or the LLM. Often the real culprit is earlier and duller: chunking. Before anything can be retrieved, your documents are cut into pieces, and those cuts decide what a retrieved result can possibly contain. Cut in the wrong places and the perfect answer is split across two chunks, neither of which looks relevant on its own. Cut too large and every chunk is about everything, so nothing matches precisely.
 
-Chunking is not glamorous, but it is one of the highest-leverage decisions in a retrieval system. This guide compares the main strategies, explains the size and overlap trade-offs, and shows how to choose with measurements instead of folklore.
+Chunking is not glamorous, but it is one of the highest-leverage decisions in a retrieval system. This guide compares the main strategies, explains the size and overlap trade-offs, and shows how to choose with measurements instead of folklore ([text splitter integrations](https://docs.langchain.com/oss/python/integrations/splitters)).
 
 ## What a chunk has to do
 
@@ -32,7 +32,7 @@ Its weakness is blindness. It will happily cut a table in half, separate a headi
 
 Use fixed-size chunking as a baseline and for genuinely unstructured text. Do not ship it as the final strategy for documentation without comparing it against something structure-aware.
 
-## Strategy 2: recursive chunking
+## Strategy 2: recursive chunking ([LangChain's recursive text splitter](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter))
 
 Recursive chunking tries the most meaningful separators first — headings, then paragraphs, then sentences, then words — and only falls back to hard cuts when a piece is still too large. It respects natural boundaries while keeping chunk sizes within a target range.
 
@@ -60,7 +60,7 @@ Smaller chunks, around 256–512 tokens, retrieve precisely and let you pack mor
 
 Larger chunks, around 768–1,024 tokens, preserve procedures and arguments, and reduce the number of chunks you store. They risk diluted embeddings: a chunk covering five topics matches all of them weakly. They also waste context budget when only one sentence was relevant.
 
-Match size to your content and questions. FAQ-style corpora with short factual questions favour smaller chunks. Technical procedures, legal clauses, and tutorials favour larger, structure-bound chunks. If users ask both kinds of questions, consider indexing two granularities and retrieving from both — small chunks for precision, parent sections for context. This parent-child pattern is one of the most reliable upgrades: retrieve the small child that matches, then hand the model its larger parent section.
+Match size to your content and questions ([LangChain's chunking guide](https://docs.langchain.com/oss/python/langchain/chunking)). FAQ-style corpora with short factual questions favour smaller chunks. Technical procedures, legal clauses, and tutorials favour larger, structure-bound chunks. If users ask both kinds of questions, consider indexing two granularities and retrieving from both — small chunks for precision, parent sections for context. This parent-child pattern is one of the most reliable upgrades: retrieve the small child that matches, then hand the model its larger parent section.
 
 ## Overlap: insurance, not magic
 

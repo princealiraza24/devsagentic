@@ -14,7 +14,7 @@ imageAlt: "Scoped Access for Supabase MCP: Give AI Agents Only the Database Acce
 
 Connecting an AI agent to your database through the Model Context Protocol (MCP) feels like a superpower. The agent can inspect tables, write queries, check row counts, and help you debug a production issue without you copying SQL back and forth. It is also one of the fastest ways to give a probabilistic system more power than you intended. If the connection can reach every project in your organisation with broad permissions, a single misunderstood instruction can modify or delete data you never meant to expose. "The agent probably won't do that" is not a security model.
 
-That is why Supabase's December 2026 update matters. In Launch Week 16, Supabase announced **scoped access for Supabase MCP**, currently in public alpha. It is not a flashy feature, but it fixes the right problem: an agent should get the smallest useful slice of access, for the shortest useful time, with a human checkpoint before anything irreversible happens.
+That is why [Supabase's scoped access announcement](https://supabase.com/blog/scoped-access-for-supabase-mcp) matters. In Launch Week 16, Supabase announced **scoped access for Supabase MCP**, currently in public alpha. It is not a flashy feature, but it fixes the right problem: an agent should get the smallest useful slice of access, for the shortest useful time, with a human checkpoint before anything irreversible happens.
 
 ## The problem: one connection, too much power
 
@@ -34,7 +34,7 @@ In practice, keep three tiers. A sandbox project can be fully open to experiment
 
 ### 2. Stay inside the user's role
 
-The agent acts within the permissions of the user it is acting for, instead of running with unrestricted access. This matters because "the agent did it" should never become a way to bypass your own access policy. If a developer cannot drop a table manually, their agent should not be able to drop it either.
+The agent acts within the permissions of the user it is acting for, instead of running with unrestricted access ([MCP with scoped OAuth access](https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/mcp-scoped-access)). This matters because "the agent did it" should never become a way to bypass your own access policy. If a developer cannot drop a table manually, their agent should not be able to drop it either.
 
 It also makes auditing meaningful. Actions map back to a real identity and role, so you can answer who authorised a change and what they were allowed to do at the time.
 
@@ -47,7 +47,7 @@ Destructive or sensitive operations trigger a confirmation prompt, so a human ap
 Before connecting any agent to Supabase, work through this list:
 
 - Use a separate project, or at minimum a staging project, for agent experiments. Never learn on production.
-- Scope the MCP connection to that one project only, and name it clearly so the environment is obvious in every prompt.
+- Scope the MCP connection to that one project only, and name it clearly so the environment is obvious in every prompt. For other agent connections, use [scoped personal access tokens](https://supabase.com/blog/scope-your-personal-access-tokens) to limit token permissions.
 - Check which role the agent acts as, and remove permissions it does not need. Read-only is a perfectly good default for debugging.
 - Keep confirmation prompts on for schema changes, deletes, and bulk updates.
 - Prefer migrations checked into version control over ad-hoc SQL applied by an agent. The agent can draft the migration; a human reviews and merges it.
